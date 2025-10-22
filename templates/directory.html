@@ -1,0 +1,508 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Directory - Chicago Providers{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Directory Header -->
+    <section class="directory-header">
+        <h1>🏥 Chicago Mental Health Directory</h1>
+        <p class="directory-description">
+            Find mental health professionals and support services in Chicago and Cook County. 
+            Use our AI-powered chat to get personalized recommendations, or browse our comprehensive directory.
+        </p>
+    </section>
+
+    <!-- Chat Interface -->
+    <section class="chat-section">
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>💬 Get Personalized Recommendations</h2>
+                <p>Tell me about your situation and I'll help you find the right mental health support.</p>
+            </div>
+
+
+            <!-- Language and Location Selectors -->
+            <div class="language-selector">
+                <label for="lang-select">Language:</label>
+                <select id="lang-select">
+                    <option value="en">English</option>
+                    <option value="es">Español</option>
+                    <option value="fr">Français</option>
+                </select>
+                
+                <label for="zipcode-input" style="margin-left: 20px;">Your Zip Code (optional):</label>
+                <input 
+                    type="text" 
+                    id="zipcode-input" 
+                    placeholder="60601" 
+                    maxlength="5" 
+                    pattern="[0-9]{5}"
+                    title="Enter a 5-digit Chicago area zip code"
+                    style="padding: 5px 8px; border: 1px solid #e2e8f0; border-radius: 4px; font-size: 0.9rem; width: 80px;"
+                >
+            </div>
+
+            <!-- Crisis Banner (hidden by default) -->
+            <div id="crisis-banner" class="crisis-banner" style="display: none;">
+                <div class="crisis-content">
+                    <h3>🆘 Immediate Support Available</h3>
+                    <div class="crisis-resources-inline">
+                        <a href="tel:988" class="crisis-btn">📞 988 - Crisis Lifeline</a>
+                        <a href="sms:741741" class="crisis-btn">📱 Text HOME to 741741</a>
+                        <a href="tel:911" class="crisis-btn">🚨 Emergency: 911</a>
+                    </div>
+                    <button id="crisis-continue" class="btn btn-secondary">Continue to Find Support</button>
+                </div>
+            </div>
+
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p><strong>Hi! I'm here to help you find mental health support in Chicago.</strong></p>
+                        <p>You can tell me:</p>
+                        <ul>
+                            <li>What kind of support you're looking for (anxiety, depression, couples therapy, etc.)</li>
+                            <li>Your insurance or budget preferences</li>
+                            <li>Language preferences</li>
+                            <li>Location preferences within Chicago/Cook County</li>
+                            <li>Whether you prefer in-person or telehealth</li>
+                        </ul>
+                        <p><em>Your conversation is private and confidential.</em></p>
+                        <p>What brings you here today?</p>
+                    </div>
+                    <div class="message-time">{{ current_time }}</div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <span>Finding the best support for you...</span>
+            </div>
+
+            <!-- No JavaScript Message -->
+            <noscript>
+                <div class="no-js-message">
+                    <h3>🔧 JavaScript Required for Chat</h3>
+                    <p>This interactive chat requires JavaScript to function. If you have JavaScript disabled (like in Comet browser), you can still:</p>
+                    <ul>
+                        <li><strong>📋 Browse the directory below</strong> - Use filters to find providers</li>
+                        <li><strong>📞 Call crisis support</strong> - <a href="tel:988">988</a> or <a href="tel:911">911</a></li>
+                        <li><strong>🌐 Visit provider websites</strong> - All links work without JavaScript</li>
+                        <li><strong>📧 Contact providers directly</strong> - Use phone numbers and emails</li>
+                    </ul>
+                    <p><strong>To enable chat:</strong> Allow JavaScript in your browser settings, or use a different browser.</p>
+                </div>
+            </noscript>
+
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <form id="chat-form" class="chat-form">
+                    <div class="input-wrapper">
+                        <textarea 
+                            id="message-input" 
+                            name="message"
+                            placeholder="Tell me about your situation or what kind of support you're looking for..." 
+                            rows="3"
+                            maxlength="1000"
+                            required></textarea>
+                        <button type="submit" id="send-button" class="btn btn-primary" disabled>
+                            <span class="send-text">Send</span>
+                            <span class="send-icon">→</span>
+                        </button>
+                    </div>
+                    <div class="input-help">
+                        <p>💡 Try: "I need help with anxiety", "Looking for Spanish-speaking therapist", "Crisis support needed"</p>
+                    </div>
+                </form>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="quick-action" data-message="I'm feeling anxious and need help finding a therapist">
+                        😰 Anxiety Support
+                    </button>
+                    <button class="quick-action" data-message="I'm looking for help with depression">
+                        😔 Depression Help
+                    </button>
+                    <button class="quick-action" data-message="I need crisis support right now">
+                        🚨 Crisis Support
+                    </button>
+                    <button class="quick-action" data-message="I need a therapist who accepts Medicaid and speaks Spanish">
+                        💰 Affordable Care
+                    </button>
+                    <button class="quick-action" data-message="I need couples therapy that offers telehealth">
+                        💑 Couples Therapy
+                    </button>
+                    <button class="quick-action" data-message="I need help with trauma and PTSD">
+                        🛡️ Trauma Support
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Immediate Help Resources (appears when providers are shown) -->
+    <div id="immediate-help" class="immediate-help-section" style="display: none;">
+        <div class="help-banner">
+            <h3>🆘 Need Immediate Support?</h3>
+            <div class="immediate-resources">
+                <div class="help-resource">
+                    <h4>Crisis Support</h4>
+                    <div class="help-actions">
+                        <a href="tel:988" class="help-btn crisis">📞 988 Suicide & Crisis Lifeline</a>
+                        <a href="sms:741741" class="help-btn crisis">💬 Text HOME to 741741</a>
+                    </div>
+                </div>
+                <div class="help-resource">
+                    <h4>Emergency Services</h4>
+                    <div class="help-actions">
+                        <a href="tel:911" class="help-btn emergency">🚨 Emergency: 911</a>
+                        <a href="tel:3127479884" class="help-btn emergency">🏥 Chicago Crisis Line</a>
+                    </div>
+                </div>
+                <div class="help-resource">
+                    <h4>Online Support</h4>
+                    <div class="help-actions">
+                        <a href="https://suicidepreventionlifeline.org/chat/" target="_blank" class="help-btn online">💻 Crisis Chat</a>
+                        <a href="https://www.betterhelp.com/" target="_blank" class="help-btn online">🌐 Online Therapy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider Results -->
+    <div id="provider-results" class="provider-results" style="display: none;">
+        <div class="results-header">
+            <h3>📋 Recommended Mental Health Providers</h3>
+            <div class="connection-tips">
+                <p><strong>💡 Tips for Getting Connected:</strong></p>
+                <ul>
+                    <li><strong>Call first</strong> - Most providers prefer phone contact for initial appointments</li>
+                    <li><strong>Ask about wait times</strong> - Some providers have immediate availability</li>
+                    <li><strong>Mention crisis/urgent need</strong> - Many providers prioritize urgent cases</li>
+                    <li><strong>Check telehealth options</strong> - Often faster to get virtual appointments</li>
+                </ul>
+            </div>
+        </div>
+        <div id="providers-list" class="providers-list">
+            <!-- Providers will be inserted here via JavaScript -->
+        </div>
+    </div>
+
+    <!-- Admin Tools -->
+    <section class="admin-tools" style="margin-bottom: 30px;">
+        <details style="background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid #e2e8f0;">
+            <summary style="cursor: pointer; font-weight: 600; color: #1f2937;">🔧 Admin Tools</summary>
+            <div style="margin-top: 15px;">
+                <button 
+                    id="enrich-data-btn" 
+                    class="btn btn-primary" 
+                    onclick="enrichProviderData()"
+                    style="margin-right: 10px;">
+                    🚀 Enrich Provider Data (Add Phone Numbers & Zocdoc)
+                </button>
+                <button 
+                    id="debug-providers-btn" 
+                    class="btn btn-secondary" 
+                    onclick="debugProviders()"
+                    style="margin-right: 10px;">
+                    🔍 Debug Provider Data
+                </button>
+                <div id="enrich-status" style="margin-top: 10px; font-style: italic; color: #6b7280;"></div>
+                <div id="debug-results" style="margin-top: 15px; font-size: 0.9rem; background: #f8fafc; padding: 10px; border-radius: 6px; display: none;"></div>
+            </div>
+        </details>
+    </section>
+
+    <!-- Browse All Providers -->
+    <section class="browse-providers">
+        <h2>🔍 Browse All Providers</h2>
+        <div class="provider-filters">
+            <div class="filter-group">
+                <label for="specialty-filter">Specialty:</label>
+                <select id="specialty-filter">
+                    <option value="">All Specialties</option>
+                    {% for spec in available_specialties %}
+                    <option value="{{ spec }}">{{ spec }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="insurance-filter">Insurance:</label>
+                <select id="insurance-filter">
+                    <option value="">Any Insurance</option>
+                    {% for ins in available_insurance %}
+                    <option value="{{ ins }}">{{ ins }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="language-filter">Language:</label>
+                <select id="language-filter">
+                    <option value="">Any</option>
+                    {% for lang in available_languages %}
+                    <option value="{{ lang }}">{{ lang }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <!--
+            <div class="filter-group">
+                <label for="gender-filter">Provider Gender:</label>
+                <select id="gender-filter">
+                    <option value="">Any</option>
+                    {% for g in available_genders %}
+                    <option value="{{ g }}">{{ g }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            -->
+            <!--
+            <div class="filter-group">
+                <label for="race-filter">Provider Race/Ethnicity:</label>
+                <select id="race-filter">
+                    <option value="">Any</option>
+                    {% for r in available_races %}
+                    <option value="{{ r }}">{{ r }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            -->
+
+            <div class="filter-group">
+                <label for="sort-by">Sort by:</label>
+                <select id="sort-by">
+                    <option value="relevance">Best match</option>
+                    <option value="language">Languages (more first)</option>
+                    <option value="telehealth">Telehealth first</option>
+                    <option value="sliding">Sliding scale first</option>
+                    <option value="name">Name A–Z</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <input type="checkbox" id="telehealth-filter">
+                <label for="telehealth-filter">Telehealth Available</label>
+            </div>
+            <div class="filter-group">
+                <input type="checkbox" id="sliding-scale-filter">
+                <label for="sliding-scale-filter">Sliding Scale Fees</label>
+            </div>
+        </div>
+
+        <div class="providers-grid" id="all-providers">
+            {% for provider in providers %}
+            <div class="provider-card"
+                 data-insurance="{% for ins in provider.insurance_accepted %}{{ ins }}{% if !loop.last %}|{% endif %}{% endfor %}"
+                 {% match provider.gender %}
+                 {% when Some with (g) %}data-gender="{{ g }}"{% when None %}data-gender=""{% endmatch %}
+                 {% match provider.race %}
+                 {% when Some with (r) %}data-race="{{ r }}"{% when None %}data-race=""{% endmatch %}
+                 data-telehealth="{{ provider.telehealth_available }}"
+                 data-sliding="{{ provider.sliding_scale }}">
+                <div class="provider-header">
+                    <h3 class="provider-name">{{ provider.clinic_name }}</h3>
+                </div>
+
+                <div class="provider-details">
+                    <div class="provider-detail">
+                        <span class="detail-icon">📍</span>
+                        <span>{{ provider.street_address }}</span>
+                    </div>
+                    {% if provider.phone.len() > 0 %}
+                    <div class="provider-detail">
+                        <span class="detail-icon">📞</span>
+                        <span><a href="tel:{{ provider.phone }}">{{ provider.phone }}</a></span>
+                    </div>
+                    {% endif %}
+                    {% match provider.website %}
+                    {% when Some with (website) %}
+                    <div class="provider-detail">
+                        <span class="detail-icon">🌐</span>
+                        <span><a href="{{ website }}" target="_blank" rel="noopener">Visit Website</a></span>
+                    </div>
+                    {% when None %}{% endmatch %}
+                    <div class="provider-detail">
+                        <span class="detail-icon">🗺️</span>
+                        <span><a href="https://www.google.com/maps/search/?api=1&query={{ provider.clinic_name }}+{{ provider.street_address }}+Chicago+IL" target="_blank" rel="noopener" class="map-link">View on Map</a></span>
+                    </div>
+                    {% match provider.email %}
+                    {% when Some with (email) %}
+                    <div class="provider-detail">
+                        <span class="detail-icon">✉️</span>
+                        <span><a href="mailto:{{ email }}">{{ email }}</a></span>
+                    </div>
+                    {% when None %}{% endmatch %}
+                </div>
+
+                {% if provider.specialty.len() > 0 %}
+                <div class="provider-specialties">
+                    <span class="detail-icon">🎯</span>
+                    <span>{% for spec in provider.specialty %}{{ spec }}{% if !loop.last %}, {% endif %}{% endfor %}</span>
+                </div>
+                {% endif %}
+
+                {% if provider.languages.len() > 1 %}
+                <div class="provider-languages">
+                    <span class="detail-icon">🌍</span>
+                    <span>{% for lang in provider.languages %}{{ lang }}{% if !loop.last %}, {% endif %}{% endfor %}</span>
+                </div>
+                {% endif %}
+
+                <div class="provider-features">
+                    {% if provider.telehealth_available %}
+                    <span class="feature-tag telehealth">💻 Telehealth</span>
+                    {% endif %}
+                    {% if provider.sliding_scale %}
+                    <span class="feature-tag sliding-scale">💰 Sliding Scale</span>
+                    {% endif %}
+                    {% if provider.crisis_services %}
+                    <span class="feature-tag crisis">🆘 Crisis Services</span>
+                    {% endif %}
+                </div>
+
+                {% match provider.availability_hours %}
+                {% when Some with (hours) %}
+                <div class="provider-hours">
+                    <span class="detail-icon">🕒</span>
+                    <span>{{ hours }}</span>
+                </div>
+                {% when None %}{% endmatch %}
+
+                <div class="provider-actions">
+                    {% if provider.phone.len() > 0 %}
+                    <a href="tel:{{ provider.phone }}" class="btn btn-primary btn-small" aria-label="Call {{ provider.clinic_name }}">
+                        📞 Call Now
+                    </a>
+                    {% endif %}
+
+                    {% match provider.website %}
+                    {% when Some with (website) %}
+                    <a href="{{ website }}" target="_blank" rel="noopener" class="btn {% if provider.phone.len() > 0 %}btn-secondary{% else %}btn-primary{% endif %} btn-small" aria-label="Visit website for {{ provider.clinic_name }}">
+                        🌐 Visit Website
+                    </a>
+                    {% if provider.telehealth_available %}
+                    <a href="{{ website }}" target="_blank" rel="noopener" class="btn btn-secondary btn-small" aria-label="Telehealth for {{ provider.clinic_name }}">
+                        💻 Telehealth
+                    </a>
+                    {% endif %}
+                    {% when None %}
+                        {% if provider.telehealth_available %}
+                        <button class="btn btn-secondary btn-small" onclick="alert('Contact provider about virtual appointment options.')" aria-label="Telehealth information for {{ provider.clinic_name }}">
+                            💻 Telehealth
+                        </button>
+                        {% endif %}
+                    {% endmatch %}
+                    
+                    <a href="https://www.google.com/maps/dir/?api=1&destination={{ provider.clinic_name }}+{{ provider.street_address }}+Chicago+IL" target="_blank" rel="noopener" class="btn btn-secondary btn-small" aria-label="Get directions to {{ provider.clinic_name }}">
+                        🗺️ Get Directions
+                    </a>
+                    
+                    <button class="btn btn-secondary btn-small share-provider" 
+                            data-provider-name="{{ provider.clinic_name }}" 
+                            data-provider-phone="{{ provider.phone }}"
+                            data-provider-address="{{ provider.street_address }}"
+                            aria-label="Share {{ provider.clinic_name }}">
+                        📤 Share
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/assessment.js"></script>
+<script src="/static/directory.js"></script>
+<script>
+    // Enhanced directory functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        // Share provider functionality
+        document.querySelectorAll('.share-provider').forEach(button => {
+            button.addEventListener('click', function() {
+                const providerName = this.getAttribute('data-provider-name');
+                const providerPhone = this.getAttribute('data-provider-phone');
+                const providerAddress = this.getAttribute('data-provider-address');
+                
+                const shareText = `Mental Health Provider: ${providerName}\nPhone: ${providerPhone}\nAddress: ${providerAddress}\n\nFound via Mental Health Finder - Chicago`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: `Mental Health Provider: ${providerName}`,
+                        text: shareText,
+                        url: window.location.href
+                    }).catch(err => console.log('Error sharing:', err));
+                } else {
+                    // Fallback to clipboard
+                    navigator.clipboard.writeText(shareText).then(() => {
+                        // Show temporary success message
+                        const originalText = this.textContent;
+                        this.textContent = '✅ Copied!';
+                        this.style.background = 'var(--success-color)';
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.background = '';
+                        }, 2000);
+                    }).catch(err => {
+                        console.log('Error copying to clipboard:', err);
+                        // Fallback to prompt
+                        prompt('Copy this information:', shareText);
+                    });
+                }
+            });
+        });
+
+        // Enhanced click tracking
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Provider phone call initiated:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Provider email initiated:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        // Add loading states to external links
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function() {
+                this.style.opacity = '0.7';
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                }, 1000);
+            });
+        });
+
+        // Enhanced map link functionality
+        document.querySelectorAll('.map-link').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Map link clicked:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        // Add hover effects to provider cards
+        document.querySelectorAll('.provider-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-4px)';
+                this.style.boxShadow = '0 8px 25px rgba(0, 0, 0, 0.15)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            });
+        });
+    });
+</script>
+{% endblock %}

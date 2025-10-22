@@ -1,0 +1,483 @@
+{% extends "base.html" %}
+
+{% block title %}Black Doctors Directory - Mental Health & Medical Care{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Black Doctors Header -->
+    <section class="black-doctors-header">
+        <h1>👨‍⚕️👩‍⚕️ Black Doctors Directory</h1>
+        <p class="directory-description">
+            Find Black mental health professionals and medical providers in Chicago and Cook County. 
+            Connect with culturally competent care that understands your unique experiences and needs.
+        </p>
+        
+        <!-- Cultural Competency Notice -->
+        <div class="cultural-notice">
+            <h3>🌍 Why Cultural Competency Matters</h3>
+            <p>
+                Research shows that patients often have better health outcomes when they receive care from providers 
+                who share their cultural background or have specialized training in cultural competency. 
+                Our directory helps you find providers who understand the unique challenges and strengths 
+                of the Black community.
+            </p>
+        </div>
+    </section>
+
+    <!-- Health Desert Alert -->
+    <div id="health-desert-alert" class="health-desert-alert" style="display: none;">
+        <div class="alert-content">
+            <h3>🏜️ Health Professional Shortage Area Detected</h3>
+            <p id="desert-message">You are located in a Health Professional Shortage Area (HPSA). We'll prioritize providers with telehealth options and crisis services for you.</p>
+            <button id="dismiss-desert-alert" class="btn btn-secondary">Continue</button>
+        </div>
+    </div>
+
+    <!-- Special Populations Quick Access -->
+    <section class="special-populations">
+        <h2>🎯 Specialized Support</h2>
+        <p class="section-description">Find culturally competent providers and resources tailored to your specific needs and community.</p>
+        
+        <div class="population-cards">
+            <div class="population-card" data-population="lgbtq">
+                <div class="card-icon">🏳️‍🌈</div>
+                <h3>LGBTQ+ Affirming Care</h3>
+                <p>Providers who specialize in LGBTQ+ mental health, cultural competency, and trauma-informed care for the LGBTQ+ community.</p>
+                <div class="card-stats">
+                    <span class="stat">12+ Providers</span>
+                    <span class="stat">Crisis Support</span>
+                    <span class="stat">Telehealth Available</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="filterBySpecialty('LGBTQ+ Affirming')">Find Providers</button>
+                    <button class="btn btn-outline" onclick="showLGBTQResources()">View Resources</button>
+                </div>
+            </div>
+            
+            <div class="population-card" data-population="veterans">
+                <div class="card-icon">🎖️</div>
+                <h3>Veterans & Military</h3>
+                <p>Mental health providers with specialized experience serving military veterans, active duty personnel, and their families.</p>
+                <div class="card-stats">
+                    <span class="stat">8+ Providers</span>
+                    <span class="stat">PTSD Specialists</span>
+                    <span class="stat">VA Benefits</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="filterBySpecialty('Veterans')">Find Providers</button>
+                    <button class="btn btn-outline" onclick="showVeteransResources()">View Resources</button>
+                </div>
+            </div>
+            
+            <div class="population-card" data-population="students">
+                <div class="card-icon">🎓</div>
+                <h3>Students & Parents</h3>
+                <p>University-affiliated providers, student health services, and resources for academic stress, family counseling, and youth mental health.</p>
+                <div class="card-stats">
+                    <span class="stat">15+ Resources</span>
+                    <span class="stat">University Partners</span>
+                    <span class="stat">Family Support</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary" onclick="showUniversityResources()">View Resources</button>
+                    <button class="btn btn-outline" onclick="filterBySpecialty('Student Health')">Find Providers</button>
+                </div>
+            </div>
+            
+            <div class="population-card" data-population="crisis">
+                <div class="card-icon">🆘</div>
+                <h3>Crisis Support</h3>
+                <p>24/7 crisis intervention, emergency mental health services, and immediate support for mental health emergencies.</p>
+                <div class="card-stats">
+                    <span class="stat">24/7 Available</span>
+                    <span class="stat">Multiple Languages</span>
+                    <span class="stat">Immediate Response</span>
+                </div>
+                <div class="card-actions">
+                    <button class="btn btn-primary crisis-btn" onclick="showCrisisSupport()">Get Help Now</button>
+                    <button class="btn btn-outline" onclick="filterBySpecialty('Crisis Intervention')">Find Providers</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="search-filters">
+        <h2>🔍 Find Your Provider</h2>
+        
+        <!-- Location Input -->
+        <div class="location-input">
+            <label for="user-zipcode">Your Location (for distance calculation):</label>
+            <input 
+                type="text" 
+                id="user-zipcode" 
+                placeholder="Enter your zip code (e.g., 60601)" 
+                maxlength="5" 
+                pattern="[0-9]{5}"
+                title="Enter a 5-digit Chicago area zip code"
+            >
+            <button id="check-location" class="btn btn-primary">Check Location</button>
+        </div>
+
+        <!-- Advanced Filters -->
+        <div class="filter-section">
+            <h3>Filter by Specialties & Services</h3>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="specialty-filter">Primary Specialty:</label>
+                    <select id="specialty-filter">
+                        <option value="">All Specialties</option>
+                        <option value="Mental Health">Mental Health</option>
+                        <option value="Primary Care">Primary Care</option>
+                        <option value="Psychiatry">Psychiatry</option>
+                        <option value="Psychology">Psychology</option>
+                        <option value="Social Work">Social Work</option>
+                        <option value="Counseling">Counseling</option>
+                        <option value="Family Medicine">Family Medicine</option>
+                        <option value="Internal Medicine">Internal Medicine</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="insurance-filter">Insurance Accepted:</label>
+                    <select id="insurance-filter">
+                        <option value="">Any Insurance</option>
+                        <option value="Medicaid">Medicaid</option>
+                        <option value="Medicare">Medicare</option>
+                        <option value="Blue Cross Blue Shield">Blue Cross Blue Shield</option>
+                        <option value="Aetna">Aetna</option>
+                        <option value="Cigna">Cigna</option>
+                        <option value="UnitedHealthcare">UnitedHealthcare</option>
+                        <option value="Self-Pay">Self-Pay</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="language-filter">Languages:</label>
+                    <select id="language-filter">
+                        <option value="">Any Language</option>
+                        <option value="English">English</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="French">French</option>
+                        <option value="Arabic">Arabic</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="age-group-filter">Age Groups Served:</label>
+                    <select id="age-group-filter">
+                        <option value="">All Ages</option>
+                        <option value="child">Children (0-12)</option>
+                        <option value="adolescent">Teens (13-17)</option>
+                        <option value="adult">Adults (18-64)</option>
+                        <option value="senior">Seniors (65+)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Service Options -->
+            <div class="service-options">
+                <h4>Service Options</h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="telehealth-filter">
+                        <span class="checkmark"></span>
+                        💻 Telehealth Available
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="sliding-scale-filter">
+                        <span class="checkmark"></span>
+                        💰 Sliding Scale Fees
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="crisis-services-filter">
+                        <span class="checkmark"></span>
+                        🆘 Crisis Services
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="lgbtq-affirming-filter">
+                        <span class="checkmark"></span>
+                        🏳️‍🌈 LGBTQ+ Affirming
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Sort Options -->
+            <div class="sort-options">
+                <label for="sort-by">Sort by:</label>
+                <select id="sort-by">
+                    <option value="distance">Distance (closest first)</option>
+                    <option value="rating">Rating (highest first)</option>
+                    <option value="name">Name (A-Z)</option>
+                    <option value="specialty">Specialty</option>
+                    <option value="availability">Availability</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Provider Results -->
+    <section class="provider-results">
+        <div class="results-header">
+            <h2>👨‍⚕️👩‍⚕️ Black Healthcare Providers</h2>
+            <div class="results-count">
+                <span id="results-count">Loading providers...</span>
+            </div>
+        </div>
+        
+        <div id="providers-grid" class="providers-grid">
+            <!-- Providers will be loaded here via JavaScript -->
+        </div>
+        
+        <!-- No Results Message -->
+        <div id="no-results" class="no-results" style="display: none;">
+            <h3>No providers found matching your criteria</h3>
+            <p>Try adjusting your filters or expanding your search area.</p>
+            <button class="btn btn-primary" onclick="clearAllFilters()">Clear All Filters</button>
+        </div>
+    </section>
+
+    <!-- LGBTQ+ Resources Section -->
+    <section id="lgbtq-resources" class="specialized-resources" style="display: none;">
+        <h2>🏳️‍🌈 LGBTQ+ Affirming Resources & Support</h2>
+        <div class="resource-content">
+            <div class="resource-grid">
+                <div class="resource-column">
+                    <h3>🏥 LGBTQ+ Affirming Providers</h3>
+                    <div id="lgbtq-providers-list" class="providers-list">
+                        <!-- LGBTQ+ providers will be loaded here -->
+                    </div>
+                </div>
+                <div class="resource-column">
+                    <h3>📚 Educational Resources</h3>
+                    <div class="resource-links">
+                        <a href="https://www.thetrevorproject.org" target="_blank" class="resource-link">
+                            <strong>The Trevor Project</strong> - Crisis intervention and suicide prevention for LGBTQ+ youth
+                        </a>
+                        <a href="https://www.glaad.org" target="_blank" class="resource-link">
+                            <strong>GLAAD</strong> - LGBTQ+ advocacy and media representation
+                        </a>
+                        <a href="https://www.hrc.org" target="_blank" class="resource-link">
+                            <strong>Human Rights Campaign</strong> - LGBTQ+ civil rights and health resources
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="crisis-support">
+                <h3>🆘 LGBTQ+ Crisis Support</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:8664887386" class="crisis-btn">📞 TrevorLifeline: 866-488-7386</a>
+                    <a href="sms:678678" class="crisis-btn">💬 Text START to 678-678</a>
+                    <a href="tel:7733881600" class="crisis-btn">🏳️‍🌈 Howard Brown Crisis: (773) 388-1600</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Veterans Resources Section -->
+    <section id="veterans-resources" class="specialized-resources" style="display: none;">
+        <h2>🎖️ Veterans & Military Mental Health Resources</h2>
+        <div class="resource-content">
+            <div class="resource-grid">
+                <div class="resource-column">
+                    <h3>🏥 Veterans Mental Health Providers</h3>
+                    <div id="veterans-providers-list" class="providers-list">
+                        <!-- Veterans providers will be loaded here -->
+                    </div>
+                </div>
+                <div class="resource-column">
+                    <h3>📚 VA & Military Resources</h3>
+                    <div class="resource-links">
+                        <a href="https://www.mentalhealth.va.gov" target="_blank" class="resource-link">
+                            <strong>VA Mental Health Services</strong> - Comprehensive mental health care for veterans
+                        </a>
+                        <a href="https://www.maketheconnection.net" target="_blank" class="resource-link">
+                            <strong>Make the Connection</strong> - Veteran mental health stories and resources
+                        </a>
+                        <a href="https://www.veteranscrisisline.net" target="_blank" class="resource-link">
+                            <strong>Veterans Crisis Line</strong> - 24/7 crisis support for veterans and their families
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="crisis-support">
+                <h3>🆘 Veterans Crisis Support</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:988" class="crisis-btn">📞 Veterans Crisis Line: 988 (Press 1)</a>
+                    <a href="sms:838255" class="crisis-btn">💬 Text 838255</a>
+                    <a href="https://www.veteranscrisisline.net/get-help-now/chat/" target="_blank" class="crisis-btn">💬 Online Chat</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- University Resources Section -->
+    <section id="university-resources" class="specialized-resources" style="display: none;">
+        <h2>🎓 University Resources for Students & Parents</h2>
+        <div class="resource-content">
+            <div class="resource-grid">
+                <div class="resource-column">
+                    <h3>🏥 University Health Services</h3>
+                    <div id="university-resources-list" class="resources-list">
+                        <!-- University resources will be loaded here -->
+                    </div>
+                </div>
+                <div class="resource-column">
+                    <h3>📚 Student Mental Health Resources</h3>
+                    <div class="resource-links">
+                        <a href="https://www.ulifeline.org" target="_blank" class="resource-link">
+                            <strong>ULifeline</strong> - Online mental health resource for college students
+                        </a>
+                        <a href="https://www.jedfoundation.org" target="_blank" class="resource-link">
+                            <strong>JED Foundation</strong> - Mental health and suicide prevention for teens and young adults
+                        </a>
+                        <a href="https://www.mentalhealth.gov" target="_blank" class="resource-link">
+                            <strong>MentalHealth.gov</strong> - Government mental health resources and information
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="crisis-support">
+                <h3>🆘 Student Crisis Support</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:988" class="crisis-btn">📞 National Crisis Line: 988</a>
+                    <a href="sms:741741" class="crisis-btn">💬 Crisis Text Line: Text HOME to 741741</a>
+                    <a href="tel:3127479884" class="crisis-btn">📞 Chicago Crisis Line: (312) 747-9884</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Support Section -->
+    <section id="crisis-support" class="specialized-resources" style="display: none;">
+        <h2>🆘 Immediate Crisis Support & Emergency Resources</h2>
+        <div class="resource-content">
+            <div class="crisis-alert">
+                <h3>⚠️ If you are in immediate danger, call 911 or go to your nearest emergency room.</h3>
+            </div>
+            <div class="resource-grid">
+                <div class="resource-column">
+                    <h3>📞 National Crisis Lines</h3>
+                    <div class="crisis-contacts">
+                        <a href="tel:988" class="crisis-btn primary">📞 988 - Suicide & Crisis Lifeline</a>
+                        <a href="sms:741741" class="crisis-btn">💬 Crisis Text Line: Text HOME to 741741</a>
+                        <a href="tel:911" class="crisis-btn emergency">🚨 Emergency Services: 911</a>
+                    </div>
+                </div>
+                <div class="resource-column">
+                    <h3>🏥 Chicago Crisis Resources</h3>
+                    <div class="crisis-contacts">
+                        <a href="tel:3127479884" class="crisis-btn">📞 Chicago Crisis Line: (312) 747-9884</a>
+                        <a href="tel:7737285900" class="crisis-btn">🏥 Thresholds Crisis: (773) 728-5900</a>
+                        <a href="tel:7733881600" class="crisis-btn">🏳️‍🌈 Howard Brown Crisis: (773) 388-1600</a>
+                    </div>
+                </div>
+            </div>
+            <div class="crisis-providers">
+                <h3>🏥 Crisis Mental Health Providers</h3>
+                <div id="crisis-providers-list" class="providers-list">
+                    <!-- Crisis providers will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Educational Resources Section -->
+    <section class="educational-resources">
+        <h2>📚 Educational Resources & Health Information</h2>
+        <div class="resources-grid">
+            <div class="resource-category">
+                <h3>🏥 Health Disparities & Research</h3>
+                <div id="health-disparities-resources" class="resource-list">
+                    <!-- Resources will be loaded via JavaScript -->
+                </div>
+            </div>
+            <div class="resource-category">
+                <h3>🧠 Mental Health Resources</h3>
+                <div class="mental-health-info">
+                    <p><strong>Understanding Mental Health in the Black Community:</strong></p>
+                    <ul>
+                        <li>Mental health conditions affect 1 in 4 people, but only 1 in 3 African Americans who need mental health care receive it</li>
+                        <li>Cultural stigma and lack of culturally competent providers are major barriers</li>
+                        <li>Finding providers who understand your cultural background can improve treatment outcomes</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="resource-category">
+                <h3>🏛️ Professional Organizations</h3>
+                <div id="professional-organizations" class="organization-list">
+                    <!-- Organizations will be loaded via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Context Section -->
+    <section class="historical-context">
+        <h2>📖 Historical Context & Milestones</h2>
+        <div class="history-grid">
+            <div class="history-card">
+                <h3>🏥 National Medical Association (NMA)</h3>
+                <p><strong>Established 1895</strong> - The largest and oldest organization representing African American physicians and their patients in the U.S.</p>
+                <p>The NMA was founded when African American physicians were excluded from the American Medical Association, creating a platform for advocacy and professional development.</p>
+            </div>
+            <div class="history-card">
+                <h3>❤️ Association of Black Cardiologists (ABC)</h3>
+                <p><strong>Founded 1974</strong> - Focused on addressing cardiovascular disease disparities in African American communities.</p>
+                <p>ABC works to eliminate cardiovascular disease disparities through research, education, and advocacy, recognizing that heart disease is the leading cause of death for African Americans.</p>
+            </div>
+            <div class="history-card">
+                <h3>🧠 Black Psychiatrists of America</h3>
+                <p><strong>Established 1969</strong> - Supporting mental health of African Americans by providing tools to cope with racism and trauma.</p>
+                <p>This organization addresses the unique mental health challenges faced by African Americans, including the psychological impact of systemic racism and historical trauma.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Developments Section -->
+    <section class="recent-developments">
+        <h2>📰 Recent Developments & Progress</h2>
+        <div class="developments-grid">
+            <div class="development-card">
+                <h3>🎓 Medical Education Support</h3>
+                <p><strong>2024:</strong> Major philanthropic investments in historically Black medical schools, including a $600 million donation to support Black medical education and address underfunding.</p>
+            </div>
+            <div class="development-card">
+                <h3>📈 Increasing Diversity</h3>
+                <p><strong>2025:</strong> Progress in medical school enrollment, with some areas seeing Black medical student enrollment reach nearly 30% of first-year classes.</p>
+            </div>
+            <div class="development-card">
+                <h3>🌐 Digital Health Platforms</h3>
+                <p><strong>Ongoing:</strong> New platforms like Jamaa Health are connecting patients with Black healthcare providers to eliminate healthcare disparities through technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Resources -->
+    <section class="crisis-resources">
+        <h2>🆘 Immediate Crisis Support</h2>
+        <div class="crisis-grid">
+            <div class="crisis-card">
+                <h3>National Crisis Lines</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:988" class="crisis-btn">📞 988 - Suicide & Crisis Lifeline</a>
+                    <a href="sms:741741" class="crisis-btn">💬 Text HOME to 741741</a>
+                    <a href="tel:911" class="crisis-btn">🚨 Emergency: 911</a>
+                </div>
+            </div>
+            <div class="crisis-card">
+                <h3>Chicago-Specific Resources</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:3127479884" class="crisis-btn">📞 Chicago Crisis Line</a>
+                    <a href="tel:7737285900" class="crisis-btn">🏥 Thresholds Crisis</a>
+                    <a href="tel:7733881600" class="crisis-btn">🏳️‍🌈 Howard Brown Crisis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/black-doctors.js"></script>
+{% endblock %}

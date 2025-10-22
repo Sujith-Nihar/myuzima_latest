@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}University Resources - Mental Health Finder{% endblock %}
+
+{% block content %}
+<div class="university-resources-page">
+    <div class="page-header">
+        <h1>🎓 University Resources</h1>
+        <p class="page-description">
+            Mental health and support services for students, student parents, and university community members in Cook County
+        </p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-section">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Universities & Colleges</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Mental Health Services</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Student Parent Programs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Free for Students</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <h2>Find Resources</h2>
+        <div class="filter-controls">
+            <div class="filter-group">
+                <label for="university-filter">University:</label>
+                <select id="university-filter" onchange="universitySystem.filterResources()">
+                    <option value="">All Universities</option>
+                    <option value="University of Chicago">University of Chicago</option>
+                    <option value="Northwestern University">Northwestern University</option>
+                    <option value="DePaul University">DePaul University</option>
+                    <option value="Loyola University Chicago">Loyola University Chicago</option>
+                    <option value="University of Illinois Chicago">University of Illinois Chicago</option>
+                    <option value="Columbia College Chicago">Columbia College Chicago</option>
+                    <option value="Roosevelt University">Roosevelt University</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="service-filter">Service Type:</label>
+                <select id="service-filter" onchange="universitySystem.filterResources()">
+                    <option value="">All Services</option>
+                    <option value="counseling">Individual Counseling</option>
+                    <option value="group">Group Therapy</option>
+                    <option value="psychiatric">Psychiatric Services</option>
+                    <option value="crisis">Crisis Support</option>
+                    <option value="workshops">Workshops & Programs</option>
+                    <option value="childcare">Childcare Support</option>
+                    <option value="financial">Financial Aid</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="population-filter">Target Population:</label>
+                <select id="population-filter" onchange="universitySystem.filterResources()">
+                    <option value="">All Populations</option>
+                    <option value="students">Students</option>
+                    <option value="student-parents">Student Parents</option>
+                    <option value="graduate">Graduate Students</option>
+                    <option value="international">International Students</option>
+                    <option value="lgbtq">LGBTQ+ Students</option>
+                    <option value="veterans">Veteran Students</option>
+                    <option value="faculty">Faculty & Staff</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- University Resources Grid -->
+    <div class="university-resources-grid" id="university-resources-grid">
+        <!-- Resources will be populated by JavaScript -->
+    </div>
+
+    <!-- Student Parent Special Section -->
+    <div class="student-parent-section">
+        <div class="section-header">
+            <h2>👩‍👧‍👦 Student Parent Support</h2>
+            <p>Specialized resources for students who are also parents</p>
+        </div>
+        
+        <div class="parent-resources-grid">
+            <div class="parent-resource-card">
+                <div class="resource-icon">👶</div>
+                <h3>Childcare Services</h3>
+                <p>On-campus and off-campus childcare options with student discounts</p>
+                <div class="resource-details">
+                    <div class="detail-item">
+                        <strong>Cost:</strong> Sliding scale based on income
+                    </div>
+                    <div class="detail-item">
+                        <strong>Hours:</strong> Extended hours for evening classes
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="universitySystem.showChildcareResources()">
+                    View Childcare Options
+                </button>
+            </div>
+            
+            <div class="parent-resource-card">
+                <div class="resource-icon">💰</div>
+                <h3>Financial Support</h3>
+                <p>Grants, scholarships, and emergency funds for student parents</p>
+                <div class="resource-details">
+                    <div class="detail-item">
+                        <strong>Emergency Funds:</strong> Available for unexpected expenses
+                    </div>
+                    <div class="detail-item">
+                        <strong>Scholarships:</strong> Parent-specific scholarship programs
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="universitySystem.showFinancialResources()">
+                    View Financial Aid
+                </button>
+            </div>
+            
+            <div class="parent-resource-card">
+                <div class="resource-icon">🏠</div>
+                <h3>Family Housing</h3>
+                <p>Family-friendly housing options and housing assistance programs</p>
+                <div class="resource-details">
+                    <div class="detail-item">
+                        <strong>Family Units:</strong> Dedicated family housing
+                    </div>
+                    <div class="detail-item">
+                        <strong>Assistance:</strong> Housing application support
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="universitySystem.showHousingResources()">
+                    View Housing Options
+                </button>
+            </div>
+            
+            <div class="parent-resource-card">
+                <div class="resource-icon">🤝</div>
+                <h3>Parent Support Groups</h3>
+                <p>Peer support and networking opportunities for student parents</p>
+                <div class="resource-details">
+                    <div class="detail-item">
+                        <strong>Meetings:</strong> Weekly support group sessions
+                    </div>
+                    <div class="detail-item">
+                        <strong>Networking:</strong> Connect with other student parents
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="universitySystem.showSupportGroups()">
+                    Join Support Groups
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crisis Support Section -->
+    <div class="crisis-support-section">
+        <div class="crisis-header">
+            <h2>🆘 24/7 Crisis Support</h2>
+            <p>Immediate help is available around the clock for students in crisis</p>
+        </div>
+        
+        <div class="crisis-resources">
+            <div class="crisis-resource">
+                <h3>National Suicide Prevention Lifeline</h3>
+                <div class="crisis-contact">
+                    <a href="tel:988" class="crisis-phone">988</a>
+                    <span class="crisis-description">Available 24/7 for crisis support</span>
+                </div>
+            </div>
+            
+            <div class="crisis-resource">
+                <h3>Crisis Text Line</h3>
+                <div class="crisis-contact">
+                    <a href="sms:741741" class="crisis-text">Text HOME to 741741</a>
+                    <span class="crisis-description">Free, 24/7 crisis support via text</span>
+                </div>
+            </div>
+            
+            <div class="crisis-resource">
+                <h3>University Crisis Lines</h3>
+                <div class="crisis-contact">
+                    <button class="btn btn-outline" onclick="universitySystem.showUniversityCrisisLines()">
+                        View University Crisis Numbers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Actions -->
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <div class="action-card" onclick="universitySystem.findNearbyResources()">
+                <div class="action-icon">📍</div>
+                <h3>Find Nearby Resources</h3>
+                <p>Locate mental health services near your campus</p>
+            </div>
+            
+            <div class="action-card" onclick="universitySystem.scheduleAppointment()">
+                <div class="action-icon">📅</div>
+                <h3>Schedule Appointment</h3>
+                <p>Book a counseling or psychiatric appointment</p>
+            </div>
+            
+            <div class="action-card" onclick="universitySystem.emergencyContact()">
+                <div class="action-icon">🚨</div>
+                <h3>Emergency Contact</h3>
+                <p>Get immediate help in a mental health crisis</p>
+            </div>
+            
+            <div class="action-card" onclick="universitySystem.contactSupport()">
+                <div class="action-icon">💬</div>
+                <h3>Contact Support</h3>
+                <p>Speak with a mental health coordinator</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="childcare-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Childcare Resources</h2>
+                <button class="modal-close" onclick="universitySystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="childcare-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="financial-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Financial Support Resources</h2>
+                <button class="modal-close" onclick="universitySystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="financial-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="housing-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Family Housing Resources</h2>
+                <button class="modal-close" onclick="universitySystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="housing-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="support-groups-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Parent Support Groups</h2>
+                <button class="modal-close" onclick="universitySystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="support-groups-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="crisis-lines-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>University Crisis Lines</h2>
+                <button class="modal-close" onclick="universitySystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="crisis-lines-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/university-resources.js"></script>
+{% endblock %}

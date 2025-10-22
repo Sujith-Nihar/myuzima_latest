@@ -1,0 +1,24 @@
+# Mental Health Finder - Chicago Data Configuration
+
+# Database Configuration
+# PostgreSQL connection string for storing provider data
+DATABASE_URL=postgresql://postgres:password@localhost/mental_health_finder
+
+# Chicago Socrata Open Data API
+# Get your free app token at: https://dev.socrata.com/register
+# This is optional but recommended for higher API rate limits
+SOCRATA_APP_TOKEN=your_app_token_here
+
+# Application Configuration
+PORT=3000
+RUST_LOG=info
+
+# Optional: Custom dataset IDs if you want to use specific Chicago datasets
+# CHICAGO_MENTAL_HEALTH_DATASET=bmsk-6vg8
+# CHICAGO_CLINICS_DATASET=cjg8-dbka
+
+# Instructions:
+# 1. Copy this file to .env
+# 2. Update the values with your actual configuration
+# 3. Ensure PostgreSQL is running with the specified connection details
+# 4. Run: scripts/setup_chicago_data.sh

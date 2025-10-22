@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health Finder - Chicago PoC</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">🧠 Mental Health Finder</h1>
+                <p class="tagline">Connecting Chicago residents with mental health support</p>
+            </div>
+            <div class="header-notice">
+                <p><strong>🔒 Safe & Confidential</strong> | <strong>🚨 Crisis?</strong> Call 988 or 911 immediately</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header Spacer -->
+    <div class="header-spacer" id="header-spacer"></div>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Safety Banner -->
+            <div id="crisis-banner" class="crisis-banner" style="display: none;">
+                <div class="crisis-content">
+                    <h2>🆘 Immediate Support Available</h2>
+                    <div class="crisis-resources">
+                        <div class="crisis-resource">
+                            <strong>National Suicide Prevention Lifeline</strong>
+                            <p><a href="tel:988">📞 988</a> - 24/7 free & confidential support</p>
+                        </div>
+                        <div class="crisis-resource">
+                            <strong>Crisis Text Line</strong>
+                            <p><a href="sms:741741">📱 Text HOME to 741741</a></p>
+                        </div>
+                        <div class="crisis-resource">
+                            <strong>Emergency Services</strong>
+                            <p><a href="tel:911">📞 911</a> for immediate emergency help</p>
+                        </div>
+                        <div class="crisis-resource">
+                            <strong>Cook County Crisis Line</strong>
+                            <p><a href="tel:18003459049">📞 1-800-345-9049</a></p>
+                        </div>
+                    </div>
+                    <button id="crisis-continue" class="btn btn-secondary">Continue to Find Support</button>
+                </div>
+            </div>
+
+            <!-- Chat Interface -->
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h2>💬 Find Mental Health Support</h2>
+                    <p>Tell me about your situation and I'll help you find appropriate mental health professionals in Chicago.</p>
+                </div>
+
+                <div id="chat-messages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content">
+                            <p>Hi! I'm here to help you find mental health support in Chicago. You can share what's on your mind, what kind of help you're looking for, or any specific needs you have (like insurance, language preferences, or type of therapy).</p>
+                            <p><strong>Your privacy is protected</strong> - this conversation is confidential and I'm designed to connect you with appropriate professional resources.</p>
+                            <p>How can I help you find the support you need?</p>
+                        </div>
+                        <div class="message-time">Just now</div>
+                    </div>
+                </div>
+
+                <!-- Typing Indicator -->
+                <div id="typing-indicator" class="typing-indicator" style="display: none;">
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <span>Finding the best support for you...</span>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-container">
+                    <form id="chat-form" class="chat-form">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="message-input" 
+                                placeholder="Share what's on your mind or what kind of support you're looking for..." 
+                                rows="3"
+                                maxlength="1000"
+                                required></textarea>
+                            <button type="submit" id="send-button" class="btn btn-primary" disabled>
+                                <span class="send-text">Send</span>
+                                <span class="send-icon">→</span>
+                            </button>
+                        </div>
+                        <div class="input-help">
+                            <p>💡 Examples: "I need help with anxiety", "Looking for a therapist who speaks Spanish", "Crisis support needed"</p>
+                        </div>
+                    </form>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <button class="quick-action" data-message="I'm feeling anxious and need help finding a therapist">
+                            😰 Anxiety Support
+                        </button>
+                        <button class="quick-action" data-message="I'm looking for help with depression">
+                            😔 Depression Help
+                        </button>
+                        <button class="quick-action" data-message="I need crisis support right now">
+                            🚨 Crisis Support
+                        </button>
+                        <button class="quick-action" data-message="I need a therapist who accepts Medicaid">
+                            💰 Affordable Care
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Provider Results -->
+            <div id="provider-results" class="provider-results" style="display: none;">
+                <h3>📋 Recommended Mental Health Providers</h3>
+                <div id="providers-list" class="providers-list">
+                    <!-- Providers will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-disclaimer">
+                <h4>Important Disclaimer</h4>
+                <p>This AI tool provides resource recommendations only. It is not a replacement for professional medical advice, diagnosis, or treatment. If you are experiencing a mental health emergency, please call 988 (Suicide & Crisis Lifeline) or 911 immediately.</p>
+            </div>
+            <div class="footer-resources">
+                <h4>Additional Resources</h4>
+                <ul>
+                    <li><a href="https://www.nami.org/State-Organizations/NAMI-Chicago" target="_blank">NAMI Chicago</a></li>
+                    <li><a href="https://www.chicago.gov/city/en/depts/cdph/supp_info/behavioral-health.html" target="_blank">Chicago Dept. of Public Health</a></li>
+                    <li><a href="https://www.thresholds.org/" target="_blank">Thresholds Mental Health Services</a></li>
+                </ul>
+            </div>
+            <div class="footer-info">
+                <p>Mental Health Finder PoC - Serving Chicago & Cook County</p>
+                <p>Built with ❤️ for Dr. Kendra Outler's myuzima.org initiative</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="static/app.js"></script>
+    <script src="static/directory.js"></script>
+    <script src="static/floating-header.js"></script>
+</body>
+</html>

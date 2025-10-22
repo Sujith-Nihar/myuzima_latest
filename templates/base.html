@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mental Health Finder - Chicago{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="description" content="Find mental health professionals and support services in Chicago and Cook County">
+    <meta name="keywords" content="mental health, therapy, counseling, Chicago, Cook County, psychiatrist, psychologist">
+</head>
+<body>
+    <!-- Floating Header -->
+    <header class="floating-header">
+        <div class="container">
+            <nav class="nav">
+                <div class="nav-brand">
+                    <h1><a href="/">🧠 Mental Health Finder</a></h1>
+                    <p class="tagline">Connecting Chicago with mental health support</p>
+                </div>
+                
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/directory">Directory</a></li>
+                    <li><a href="/black-doctors">Black Doctors</a></li>
+                    <li><a href="/about">About</a></li>
+                    <li><a href="tel:988" class="crisis-link">🆘 Crisis: 988</a></li>
+                </ul>
+            </nav>
+        </div>
+        
+        {% if show_crisis_banner %}
+        <div class="crisis-banner-floating">
+            <p><strong>🚨 In Crisis?</strong> Call <a href="tel:988">988</a> or <a href="tel:911">911</a> immediately</p>
+        </div>
+        {% endif %}
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🆘 Crisis Resources</h4>
+                    <ul>
+                        <li><a href="tel:988">National Suicide Prevention Lifeline: 988</a></li>
+                        <li><a href="sms:741741">Crisis Text Line: Text HOME to 741741</a></li>
+                        <li><a href="tel:911">Emergency Services: 911</a></li>
+                        <li><a href="tel:18003459049">Cook County Crisis: 1-800-345-9049</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>🏥 Chicago Resources</h4>
+                    <ul>
+                        <li><a href="https://www.nami.org/State-Organizations/NAMI-Chicago" target="_blank">NAMI Chicago</a></li>
+                        <li><a href="https://www.chicago.gov/city/en/depts/cdph/supp_info/behavioral-health.html" target="_blank">Chicago Dept. of Public Health</a></li>
+                        <li><a href="https://www.thresholds.org/" target="_blank">Thresholds Mental Health</a></li>
+                        <li><a href="https://www.cookcountyhealth.org/services/behavioral-health/" target="_blank">Cook County Health</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>ℹ️ About</h4>
+                    <p>Mental Health Finder helps Chicago residents connect with appropriate mental health professionals and support services.</p>
+                    <p>Built for Dr. Kendra Outler's <a href="https://myuzima.org" target="_blank">myuzima.org</a> initiative.</p>
+                </div>
+            </div>
+            <div class="footer-disclaimer">
+                <h4>⚠️ Important Disclaimer</h4>
+                <p>This tool provides resource recommendations only. It is not a replacement for professional medical advice, diagnosis, or treatment. If you are experiencing a mental health emergency, please call 988 (Suicide & Crisis Lifeline) or 911 immediately.</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Mental Health Finder PoC - Serving Chicago & Cook County</p>
+            </div>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+    
+    <script>
+        // Mobile menu toggle functionality and floating header
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            const header = document.querySelector('.floating-header');
+            
+            // Mobile menu functionality
+            if (mobileToggle && navLinks) {
+                mobileToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('nav-open');
+                    mobileToggle.classList.toggle('active');
+                });
+                
+                // Close menu when clicking on a link
+                navLinks.addEventListener('click', function(e) {
+                    if (e.target.tagName === 'A') {
+                        navLinks.classList.remove('nav-open');
+                        mobileToggle.classList.remove('active');
+                    }
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!mobileToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                        navLinks.classList.remove('nav-open');
+                        mobileToggle.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Floating header scroll effect
+            if (header) {
+                let lastScrollY = window.scrollY;
+                let ticking = false;
+                
+                function updateHeader() {
+                    const scrollY = window.scrollY;
+                    
+                    if (scrollY > 100) {
+                        header.classList.add('scrolled');
+                    } else {
+                        header.classList.remove('scrolled');
+                    }
+                    
+                    lastScrollY = scrollY;
+                    ticking = false;
+                }
+                
+                function requestTick() {
+                    if (!ticking) {
+                        requestAnimationFrame(updateHeader);
+                        ticking = true;
+                    }
+                }
+                
+                window.addEventListener('scroll', requestTick);
+            }
+        });
+    </script>
+</body>
+<div id="view-results-indicator" style="display: none; position: fixed; right: 16px; bottom: 16px; z-index: 1000;">
+	<button id="view-results-button" class="btn btn-primary" style="box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+		⤵ View detailed results
+	</button>
+</div>
+</html>

@@ -1,0 +1,790 @@
+[
+    {
+      "name": "Alivio Medical Center",
+      "address": "2355 S. Western Ave., Chicago, IL 60608",
+      "zip": "60608",
+      "phone": "773-254-1400",
+      "hours": "Mon/Tue/Thu/Fri 8:00-16:30, Wed 10:30-19:00",
+      "languages": [
+        "English",
+        "Spanish",
+        "Chinese"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Counseling",
+        "Psychiatry",
+        "Family Therapy",
+        "Domestic Violence",
+        "Trauma"
+      ],
+      "telehealth": true,
+      "website": "https://alivio.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Asian Human Services Family Health Center",
+      "address": "2424 W. Peterson Ave., Chicago, IL 60659",
+      "zip": "60659",
+      "phone": "773-293-8488",
+      "hours": "Mon/Wed/Thu/Fri 9:00-17:00, Tue 11:00-19:00",
+      "languages": [
+        "English",
+        "Spanish",
+        "Chinese",
+        "Mandarin",
+        "Polish",
+        "Hindi",
+        "Russian",
+        "Tagalog",
+        "Portuguese",
+        "Urdu"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Counseling",
+        "Family Medicine",
+        "Support for Immigrant/Refugee Communities"
+      ],
+      "telehealth": true,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Cook County Health - Austin Health Center",
+      "address": "4800 W. Chicago Ave., Chicago, IL 60651",
+      "zip": "60651",
+      "phone": "312-864-0200",
+      "hours": "Mon-Fri: 8:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale",
+        "Uninsured"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Integrated Behavioral Health",
+        "Psychiatry",
+        "Mental Health Therapy",
+        "Case Management"
+      ],
+      "telehealth": true,
+      "website": "https://cookcountyhealth.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Cook County Health - Bronzeville Health Center",
+      "address": "467 E. 31st St., Chicago, IL 60616",
+      "zip": "60616",
+      "phone": "312-864-0200",
+      "hours": "Mon-Fri: 8:00-16:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale",
+        "Uninsured"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Integrated Behavioral Health",
+        "Psychiatry",
+        "Mental Health Therapy"
+      ],
+      "telehealth": true,
+      "website": "https://cookcountyhealth.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Community Counseling Centers of Chicago - Clark",
+      "address": "4740 N. Clark St., Chicago, IL 60640",
+      "zip": "60640",
+      "phone": "773-769-0205",
+      "hours": "Mon-Thu: 8:30-20:00, Fri: 8:30-17:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Crisis Response",
+        "Individual Therapy",
+        "Group Therapy",
+        "Case Management",
+        "Psychiatry",
+        "Walk-in Crisis Services"
+      ],
+      "telehealth": true,
+      "website": "https://c4chicago.org",
+      "fax": "872-235-0712",
+      "crisis_line": "872-235-0600"
+    },
+    {
+      "name": "Community Counseling Centers of Chicago - Broadway",
+      "address": "5710 N. Broadway St., Chicago, IL 60660",
+      "zip": "60660",
+      "phone": "773-728-1000",
+      "hours": "Mon-Fri: 8:30-17:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Individual Therapy",
+        "Group Therapy",
+        "Case Management",
+        "Psychiatry"
+      ],
+      "telehealth": true,
+      "website": "https://c4chicago.org",
+      "fax": "872-235-0741",
+      "crisis_line": "872-235-0600"
+    },
+    {
+      "name": "Community Counseling Centers of Chicago - North",
+      "address": "2542 W. North Ave., Chicago, IL 60647",
+      "zip": "60647",
+      "phone": "773-365-7277",
+      "hours": "Mon-Thu: 8:30-20:00, Fri: 8:30-17:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Individual Therapy",
+        "Group Therapy",
+        "Case Management",
+        "Psychiatry"
+      ],
+      "telehealth": true,
+      "website": "https://c4chicago.org",
+      "fax": "872-235-0719",
+      "crisis_line": "872-235-0600"
+    },
+    {
+      "name": "Pilsen Wellness Center - Main (Damen)",
+      "address": "2259 S. Damen Ave., Chicago, IL 60608",
+      "zip": "60608",
+      "phone": "872-281-7575",
+      "hours": "Mon-Fri: 9:00-20:00, Sat: 9:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Mental Health Counseling",
+        "Crisis Care",
+        "Substance Use Treatment",
+        "Youth Services",
+        "Residential Services"
+      ],
+      "telehealth": true,
+      "website": "https://www.pilsenwellnesscenter.org",
+      "fax": "773-801-0084",
+      "crisis_line": "773-820-9003"
+    },
+    {
+      "name": "Pilsen Wellness Center - Cermak",
+      "address": "2015 W. Cermak Rd., Chicago, IL 60608",
+      "zip": "60608",
+      "phone": "773-890-0645",
+      "hours": "Mon-Fri: 9:00-20:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Mental Health Counseling",
+        "Substance Use Treatment"
+      ],
+      "telehealth": true,
+      "website": "https://www.pilsenwellnesscenter.org",
+      "fax": "773-890-1257",
+      "crisis_line": "773-820-9003"
+    },
+    {
+      "name": "Pilsen Wellness Center - Berwyn",
+      "address": "2600 Ridgeland Ave., Berwyn, IL 60402",
+      "zip": "60402",
+      "phone": "708-317-5926",
+      "hours": "Mon-Fri: 9:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Mental Health Counseling",
+        "Private Insurance Services",
+        "TMS Treatment"
+      ],
+      "telehealth": true,
+      "website": "https://www.pilsenwellnesscenter.org",
+      "fax": null,
+      "crisis_line": "773-820-9003"
+    },
+    {
+      "name": "ACCESS Auburn-Gresham Family Health Center",
+      "address": "8234 S. Ashland Ave., Chicago, IL 60620",
+      "zip": "60620",
+      "phone": "773-874-1400",
+      "hours": "Mon-Fri: 8:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Behavioral Health",
+        "Primary Care",
+        "Family Medicine"
+      ],
+      "telehealth": true,
+      "website": "https://www.achn.net",
+      "fax": "773-962-2880",
+      "crisis_line": null
+    },
+    {
+      "name": "ACCESS Brandon Family Health Center",
+      "address": "2822 E. 83rd St., Chicago, IL 60617",
+      "zip": "60617",
+      "phone": "773-721-7600",
+      "hours": "Mon-Fri: 8:00-17:00, Sat: 9:00-13:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Behavioral Health",
+        "Primary Care",
+        "Psychiatry",
+        "Medication Assisted Recovery"
+      ],
+      "telehealth": true,
+      "website": "https://www.achn.net",
+      "fax": "773-721-7618",
+      "crisis_line": null
+    },
+    {
+      "name": "ACCESS Booker Family Health Center",
+      "address": "654 E. 47th St., Chicago, IL 60653",
+      "zip": "60653",
+      "phone": "773-624-4800",
+      "hours": "Mon-Fri: 8:00-17:00, Sat: 9:00-13:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Behavioral Health",
+        "Primary Care",
+        "Medication Assisted Recovery"
+      ],
+      "telehealth": true,
+      "website": "https://www.achn.net",
+      "fax": "773-624-5028",
+      "crisis_line": null
+    },
+    {
+      "name": "ACCESS Rogers Park Family Health Center",
+      "address": "1555 W. Howard St., Chicago, IL 60626",
+      "zip": "60626",
+      "phone": "773-764-7146",
+      "hours": "Mon-Fri: 8:00-17:00, Sat: 8:00-12:00 (2nd and 4th)",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Behavioral Health",
+        "Primary Care",
+        "Psychiatry"
+      ],
+      "telehealth": true,
+      "website": "https://www.achn.net",
+      "fax": "773-764-3774",
+      "crisis_line": null
+    },
+    {
+      "name": "CDPH Englewood Mental Health Center",
+      "address": "641 W. 63rd St., Chicago, IL 60621",
+      "zip": "60621",
+      "phone": "312-747-7496",
+      "hours": "Mon-Fri: 8:30-16:30",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Outpatient Counseling"
+      ],
+      "telehealth": false,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "CDPH Greater Grand/Mid-South Mental Health Center",
+      "address": "4314 S. Cottage Grove, Chicago, IL 60653",
+      "zip": "60653",
+      "phone": "312-747-0036",
+      "hours": "Mon-Fri: 8:30-16:30",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Outpatient Counseling"
+      ],
+      "telehealth": false,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "CDPH Greater Lawn Mental Health Center",
+      "address": "4150 W. 55th St., Chicago, IL 60632",
+      "zip": "60632",
+      "phone": "312-747-1020",
+      "hours": "Mon-Fri: 8:30-16:30",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Outpatient Counseling"
+      ],
+      "telehealth": false,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "CDPH Lawndale Mental Health Center",
+      "address": "1201 S. Campbell St., Chicago, IL 60608",
+      "zip": "60608",
+      "phone": "312-746-5905",
+      "hours": "Mon-Fri: 8:30-16:30",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Outpatient Counseling"
+      ],
+      "telehealth": false,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "CDPH North River Mental Health Center",
+      "address": "5801 N. Pulaski Rd., Chicago, IL 60646",
+      "zip": "60646",
+      "phone": "312-744-1906",
+      "hours": "Mon-Fri: 8:30-16:30",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "General Mental Health",
+        "Outpatient Counseling"
+      ],
+      "telehealth": false,
+      "website": null,
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Hartgrove Behavioral Health System",
+      "address": "5730 W. Roosevelt Rd., Chicago, IL 60644",
+      "zip": "60644",
+      "phone": "773-413-1700",
+      "hours": "24/7 emergency, outpatients Mon-Fri 8:00-18:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Inpatient Psychiatric",
+        "Partial Hospitalization",
+        "Intensive Outpatient",
+        "Crisis Stabilization",
+        "Trauma Program"
+      ],
+      "telehealth": true,
+      "website": "https://hartgrovehospital.com",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Montrose Behavioral Health Hospital",
+      "address": "5000 W. Montrose Ave., Chicago, IL 60641",
+      "zip": "60641",
+      "phone": "773-794-4100",
+      "hours": "24/7 inpatient, outpatient varies",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance"
+      ],
+      "ages_served": "Children (5-12), Adolescents (13-17), Adults (18+), Seniors (55+)",
+      "services": [
+        "Inpatient Psychiatric",
+        "Partial Hospitalization",
+        "Intensive Outpatient",
+        "Crisis Stabilization",
+        "Detox",
+        "MAT"
+      ],
+      "telehealth": true,
+      "website": "https://www.montrosebehavioral.com",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Northwestern Medicine Stone Institute of Psychiatry",
+      "address": "446 E. Ontario St., Chicago, IL 60611",
+      "zip": "60611",
+      "phone": "312-926-8100",
+      "hours": "Mon-Fri: 8:00-17:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance"
+      ],
+      "ages_served": "Adults and Adolescents",
+      "services": [
+        "Inpatient Psychiatry",
+        "Outpatient Psychiatry",
+        "Substance Abuse",
+        "TMS",
+        "Dual Diagnosis"
+      ],
+      "telehealth": true,
+      "website": "https://www.nm.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Saint Anthony Hospital - Psychiatry",
+      "address": "2875 W. 19th St., Chicago, IL 60623",
+      "zip": "60623",
+      "phone": "773-484-4035",
+      "hours": "24/7 emergency, outpatients Mon-Fri 8:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "Adults",
+      "services": [
+        "Inpatient Psychiatry",
+        "Emergency Psychiatric Services",
+        "Group Therapy",
+        "CBT",
+        "Art Therapy"
+      ],
+      "telehealth": false,
+      "website": "https://sahchicago.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Loretto Hospital - Behavioral Health",
+      "address": "645 S. Central Ave., Chicago, IL 60644",
+      "zip": "60644",
+      "phone": "773-854-5568",
+      "hours": "Mon-Fri: 8:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Substance Use Disorders",
+        "Psychiatric Disorders",
+        "Trauma Treatment",
+        "Outpatient Services"
+      ],
+      "telehealth": true,
+      "website": "https://www.lorettohospital.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Kindred Hospital Chicago North - Behavioral Health",
+      "address": "2544 W. Montrose Ave., Chicago, IL 60618",
+      "zip": "60618",
+      "phone": "773-279-2785",
+      "hours": "24/7 inpatient services",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance"
+      ],
+      "ages_served": "Adults (18+)",
+      "services": [
+        "Acute Inpatient Psychiatric Care",
+        "Crisis Stabilization",
+        "Individual/Group/Family Therapy"
+      ],
+      "telehealth": false,
+      "website": "https://www.kindredhospitals.com",
+      "fax": "877-735-2780",
+      "crisis_line": null
+    },
+    {
+      "name": "The Kedzie Center",
+      "address": "4141 N. Kedzie Ave., Suite 2, Chicago, IL 60618",
+      "zip": "60618",
+      "phone": "773-754-0577",
+      "hours": "Mon-Fri: 9:00-17:00",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "Children, Adolescents, Adults",
+      "services": [
+        "Individual Therapy",
+        "Family Therapy",
+        "Group Therapy",
+        "Psychiatric Consultation"
+      ],
+      "telehealth": true,
+      "website": "https://www.thekedziecenter.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Thresholds",
+      "address": "4101 N. Ravenswood Ave., Chicago, IL 60613",
+      "zip": "60613",
+      "phone": "773-572-5500",
+      "hours": "Mon-Fri 9:00-17:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Medicaid",
+        "Medicare",
+        "Private Insurance",
+        "Sliding Scale"
+      ],
+      "ages_served": "Adults (18+), some youth programs",
+      "services": [
+        "Serious Mental Illness",
+        "Case Management",
+        "Supported Employment",
+        "Substance Abuse"
+      ],
+      "telehealth": true,
+      "website": "https://thresholds.org",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "Compass Health Center - Chicago",
+      "address": "3440 N. Lake Shore Dr., Chicago, IL 60657",
+      "zip": "60657",
+      "phone": "773-687-2500",
+      "hours": "Mon-Fri: 8:00-18:00",
+      "languages": [
+        "English"
+      ],
+      "payment": [
+        "Private Insurance",
+        "Self-Pay"
+      ],
+      "ages_served": "Children (5-10), Adolescents, Young Adults, Adults",
+      "services": [
+        "Partial Hospitalization",
+        "Intensive Outpatient",
+        "OCD Treatment",
+        "Trauma/PTSD",
+        "Anxiety",
+        "Depression"
+      ],
+      "telehealth": true,
+      "website": "https://compasshealthcenter.net",
+      "fax": null,
+      "crisis_line": null
+    },
+    {
+      "name": "NAMI Chicago",
+      "address": "224 W. Hill St., Suite 410, Chicago, IL 60610",
+      "zip": "60610",
+      "phone": "312-477-3593",
+      "hours": "Mon-Fri 9:00-17:00 (Helpline: Mon-Fri 9:00-20:00, Weekends 9:00-17:00)",
+      "languages": [
+        "English",
+        "Spanish"
+      ],
+      "payment": [
+        "Free Services"
+      ],
+      "ages_served": "All ages",
+      "services": [
+        "Information & Referral",
+        "Support Groups",
+        "Education Programs",
+        "Advocacy"
+      ],
+      "telehealth": true,
+      "website": "https://www.namichicago.org",
+      "fax": "312-283-3535",
+      "crisis_line": "833-626-4244"
+    }
+  ]

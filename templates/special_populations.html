@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Special Populations Support - Mental Health Finder{% endblock %}
+
+{% block content %}
+<div class="special-populations-page">
+    <div class="page-header">
+        <h1>Special Populations Support</h1>
+        <p class="page-description">
+            Dedicated resources and support for underserved communities in Cook County
+        </p>
+    </div>
+
+    <!-- Crisis Banner -->
+    <div class="crisis-banner" id="crisis-banner" style="display: none;">
+        <div class="crisis-content">
+            <h3>🚨 Crisis Support Available</h3>
+            <p>If you're in immediate danger or having thoughts of self-harm, please reach out:</p>
+            <div class="crisis-actions">
+                <a href="tel:988" class="crisis-btn emergency">Call 988</a>
+                <a href="tel:911" class="crisis-btn emergency">Call 911</a>
+                <a href="sms:741741" class="crisis-btn">Text Crisis Line</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Population Categories -->
+    <div class="populations-grid">
+        <div class="population-card" data-population="homeless">
+            <div class="population-icon">🏠</div>
+            <h3>People Experiencing Homelessness</h3>
+            <p>Mental health and housing support resources</p>
+            <div class="population-stats">
+                <span class="stat">2,000+</span>
+                <span class="stat-label">Resources Available</span>
+            </div>
+            <button class="btn btn-outline" onclick="showPopulationDetails('homeless')">
+                View Resources
+            </button>
+        </div>
+
+        <div class="population-card" data-population="lgbtq">
+            <div class="population-icon">🏳️‍🌈</div>
+            <h3>LGBTQ+ Community</h3>
+            <p>Affirming mental health and support services</p>
+            <div class="population-stats">
+                <span class="stat">150+</span>
+                <span class="stat-label">LGBTQ+ Friendly Providers</span>
+            </div>
+            <button class="btn btn-outline" onclick="showPopulationDetails('lgbtq')">
+                View Resources
+            </button>
+        </div>
+
+        <div class="population-card" data-population="veterans">
+            <div class="population-icon">🎖️</div>
+            <h3>Veterans</h3>
+            <p>Specialized mental health services for veterans</p>
+            <div class="population-stats">
+                <span class="stat">50+</span>
+                <span class="stat-label">VA & Veteran Services</span>
+            </div>
+            <button class="btn btn-outline" onclick="showPopulationDetails('veterans')">
+                View Resources
+            </button>
+        </div>
+
+        <div class="population-card" data-population="mothers">
+            <div class="population-icon">👩‍👧‍👦</div>
+            <h3>Mothers & Student Parents</h3>
+            <p>Mental health support for mothers and student parents</p>
+            <div class="population-stats">
+                <span class="stat">75+</span>
+                <span class="stat-label">Family Support Services</span>
+            </div>
+            <button class="btn btn-outline" onclick="showPopulationDetails('mothers')">
+                View Resources
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Access Section -->
+    <div class="quick-access">
+        <h2>Quick Access</h2>
+        <div class="quick-access-grid">
+            <div class="quick-access-card">
+                <h4>🏥 Emergency Services</h4>
+                <p>24/7 crisis support and emergency mental health services</p>
+                <a href="tel:988" class="btn btn-primary">Call 988</a>
+            </div>
+            <div class="quick-access-card">
+                <h4>🏠 Housing Support</h4>
+                <p>Emergency housing and shelter resources</p>
+                <button class="btn btn-primary" onclick="showHousingResources()">Find Housing</button>
+            </div>
+            <div class="quick-access-card">
+                <h4>🎓 University Resources</h4>
+                <p>Student mental health and family support services</p>
+                <button class="btn btn-primary" onclick="showUniversityResources()">View Universities</button>
+            </div>
+            <div class="quick-access-card">
+                <h4>💊 Medication Access</h4>
+                <p>Low-cost and free medication programs</p>
+                <button class="btn btn-primary" onclick="showMedicationResources()">Find Programs</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Population Details Modal -->
+    <div class="modal" id="population-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Population Resources</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Housing Resources Modal -->
+    <div class="modal" id="housing-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Housing Support Resources</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="resource-category">
+                    <h3>Emergency Shelter</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <h4>Covenant House Chicago</h4>
+                            <p>Emergency shelter for youth ages 18-24</p>
+                            <div class="resource-contact">
+                                <span class="phone">(773) 327-7070</span>
+                                <a href="https://covenanthouse.org/locations/covenant-house-chicago" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <h4>Pacific Garden Mission</h4>
+                            <p>Emergency shelter and meals for men, women, and families</p>
+                            <div class="resource-contact">
+                                <span class="phone">(312) 492-9410</span>
+                                <a href="https://www.pgm.org/" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-category">
+                    <h3>Transitional Housing</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <h4>Chicago Coalition for the Homeless</h4>
+                            <p>Housing assistance and advocacy</p>
+                            <div class="resource-contact">
+                                <span class="phone">(312) 435-4548</span>
+                                <a href="https://www.chicagohomeless.org/" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- University Resources Modal -->
+    <div class="modal" id="university-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>University Mental Health Resources</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="university-resources-content">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Medication Resources Modal -->
+    <div class="modal" id="medication-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Medication Access Programs</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="resource-category">
+                    <h3>Patient Assistance Programs</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <h4>Partnership for Prescription Assistance</h4>
+                            <p>Free or low-cost prescription medications</p>
+                            <div class="resource-contact">
+                                <span class="phone">1-888-477-2669</span>
+                                <a href="https://www.pparx.org/" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                        <div class="resource-item">
+                            <h4>NeedyMeds</h4>
+                            <p>Information on patient assistance programs</p>
+                            <div class="resource-contact">
+                                <a href="https://www.needymeds.org/" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="resource-category">
+                    <h3>Community Health Centers</h3>
+                    <div class="resource-list">
+                        <div class="resource-item">
+                            <h4>Erie Family Health Centers</h4>
+                            <p>Sliding scale fees for medical and mental health services</p>
+                            <div class="resource-contact">
+                                <span class="phone">(312) 666-3494</span>
+                                <a href="https://www.eriefamilyhealth.org/" target="_blank" class="website">Website</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/special-populations.js"></script>
+{% endblock %}

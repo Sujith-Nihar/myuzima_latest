@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}The Loop - Automated Referral System - Mental Health Finder{% endblock %}
+
+{% block content %}
+<div class="loop-integration-page">
+    <div class="page-header">
+        <h1>🔄 The Loop</h1>
+        <p class="page-description">
+            Automated referral system that guides you from assessment to connection with the right mental health provider
+        </p>
+    </div>
+
+    <!-- Loop Status Dashboard -->
+    <div class="loop-dashboard" id="loop-dashboard">
+        <div class="dashboard-header">
+            <h2>Your Referral Journey</h2>
+            <div class="session-info" id="session-info">
+                <span class="session-id">Session: <span id="current-session-id">Not Started</span></span>
+                <span class="session-status" id="session-status">Ready to Begin</span>
+            </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="loop-progress">
+            <div class="progress-step" data-step="1" id="step-1">
+                <div class="step-icon">📋</div>
+                <div class="step-content">
+                    <h3>Assessment</h3>
+                    <p>Complete mental health screening</p>
+                </div>
+                <div class="step-status" id="step-1-status">Pending</div>
+            </div>
+            
+            <div class="progress-step" data-step="2" id="step-2">
+                <div class="step-icon">🎯</div>
+                <div class="step-content">
+                    <h3>Matching</h3>
+                    <p>Find providers that match your needs</p>
+                </div>
+                <div class="step-status" id="step-2-status">Pending</div>
+            </div>
+            
+            <div class="progress-step" data-step="3" id="step-3">
+                <div class="step-icon">📞</div>
+                <div class="step-content">
+                    <h3>Connection</h3>
+                    <p>Contact and schedule with providers</p>
+                </div>
+                <div class="step-status" id="step-3-status">Pending</div>
+            </div>
+            
+            <div class="progress-step" data-step="4" id="step-4">
+                <div class="step-icon">✅</div>
+                <div class="step-content">
+                    <h3>Follow-up</h3>
+                    <p>Track progress and get support</p>
+                </div>
+                <div class="step-status" id="step-4-status">Pending</div>
+            </div>
+        </div>
+
+        <!-- Current Action -->
+        <div class="current-action" id="current-action">
+            <div class="action-header">
+                <h3>Next Action Required</h3>
+                <div class="action-urgency" id="action-urgency">Normal</div>
+            </div>
+            <div class="action-content" id="action-content">
+                <p>Start your mental health journey by taking an assessment to understand your needs and find the right support.</p>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="loopSystem.startAssessment()">
+                        Start Assessment
+                    </button>
+                    <button class="btn btn-outline" onclick="loopSystem.skipToProviderSearch()">
+                        Skip to Provider Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loop Steps Detail -->
+    <div class="loop-steps" id="loop-steps" style="display: none;">
+        <div class="steps-header">
+            <h2>Referral Steps</h2>
+            <button class="btn btn-outline" onclick="loopSystem.hideSteps()">Hide Details</button>
+        </div>
+        <div class="steps-list" id="steps-list">
+            <!-- Steps will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Matched Providers -->
+    <div class="matched-providers" id="matched-providers" style="display: none;">
+        <div class="providers-header">
+            <h2>Matched Providers</h2>
+            <div class="provider-count" id="provider-count">0 providers found</div>
+        </div>
+        <div class="providers-grid" id="providers-grid">
+            <!-- Providers will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Loop Actions -->
+    <div class="loop-actions">
+        <h2>Quick Actions</h2>
+        <div class="actions-grid">
+            <div class="action-card" onclick="loopSystem.startNewSession()">
+                <div class="action-icon">🔄</div>
+                <h3>Start New Session</h3>
+                <p>Begin a fresh referral process</p>
+            </div>
+            
+            <div class="action-card" onclick="loopSystem.viewSessionHistory()">
+                <div class="action-icon">📊</div>
+                <h3>Session History</h3>
+                <p>View your previous referral sessions</p>
+            </div>
+            
+            <div class="action-card" onclick="loopSystem.getHelp()">
+                <div class="action-icon">❓</div>
+                <h3>Get Help</h3>
+                <p>Need assistance with the referral process?</p>
+            </div>
+            
+            <div class="action-card" onclick="loopSystem.contactSupport()">
+                <div class="action-icon">💬</div>
+                <h3>Contact Support</h3>
+                <p>Speak with a human specialist</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session History Modal -->
+    <div class="modal" id="session-history-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Session History</h2>
+                <button class="modal-close" onclick="loopSystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="history-list" id="history-list">
+                    <!-- History will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="help-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>How The Loop Works</h2>
+                <button class="modal-close" onclick="loopSystem.closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="help-content">
+                    <div class="help-section">
+                        <h3>🔄 What is The Loop?</h3>
+                        <p>The Loop is our automated referral system that guides you through the process of finding and connecting with mental health providers. It remembers your progress and helps you take the next step.</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>📋 Step 1: Assessment</h3>
+                        <p>Complete a mental health assessment to help us understand your needs, preferences, and any special considerations (like being a student, veteran, or LGBTQ+ individual).</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>🎯 Step 2: Matching</h3>
+                        <p>Our system finds providers who match your specific needs, location, insurance, and preferences. We consider factors like cultural competency and special population expertise.</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>📞 Step 3: Connection</h3>
+                        <p>We help you contact providers, schedule appointments, and navigate any barriers. This includes helping with insurance questions and transportation needs.</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>✅ Step 4: Follow-up</h3>
+                        <p>We check in to ensure you're getting the care you need and help with any additional resources or support.</p>
+                    </div>
+                    
+                    <div class="help-section">
+                        <h3>🆘 Crisis Support</h3>
+                        <p>If you're in crisis, The Loop will immediately connect you with emergency resources and crisis counselors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/loop-integration.js"></script>
+{% endblock %}

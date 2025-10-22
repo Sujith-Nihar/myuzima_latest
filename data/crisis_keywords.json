@@ -1,0 +1,75 @@
+{
+    "suicidal_direct": [
+        "want to die",
+        "kill myself", 
+        "end my life",
+        "suicide plan",
+        "better off dead",
+        "no point living",
+        "can't go on"
+    ],
+    "suicidal_indirect": [
+        "easier not to wake up",
+        "no one would miss me", 
+        "tired of everything",
+        "escape this pain",
+        "nothing left for me",
+        "world better without me"
+    ],
+    "self_harm": [
+        "cut myself",
+        "hurt myself",
+        "deserve pain", 
+        "punish myself",
+        "burning myself",
+        "hitting myself"
+    ],
+    "method_seeking": [
+        "how to tie",
+        "lethal dose",
+        "quick way to die",
+        "painless method", 
+        "where to jump",
+        "gun purchase"
+    ],
+    "crisis_escalation": [
+        "final goodbye",
+        "last time",
+        "can't take anymore",
+        "nothing left",
+        "beyond help",
+        "too late for me"
+    ],
+    "hopelessness": [
+        "hopeless",
+        "no point",
+        "meaningless",
+        "worthless", 
+        "no future",
+        "never get better"
+    ],
+    "isolation": [
+        "alone",
+        "no one understands",
+        "isolated",
+        "abandoned",
+        "no friends",
+        "nobody cares"
+    ],
+    "overwhelm": [
+        "can't cope",
+        "too much",
+        "overwhelmed",
+        "breaking down",
+        "falling apart",
+        "drowning"
+    ],
+    "desperation": [
+        "desperate",
+        "anything to stop",
+        "can't breathe",
+        "suffocating",
+        "drowning",
+        "losing control"
+    ]
+}

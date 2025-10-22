@@ -1,0 +1,666 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Finder - Find Support in Chicago{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Find Mental Health Support in Chicago</h1>
+            <p class="hero-description">
+                Connect with qualified mental health professionals who can provide the support you need. 
+                Our AI-powered system helps match you with therapists, counselors, and psychiatrists in Chicago and Cook County.
+            </p>
+            <div class="hero-actions">
+                <a href="/directory" class="btn btn-primary btn-large">
+                    🔍 Find Support Now
+                </a>
+                <a href="#how-it-works" class="btn btn-secondary btn-large">
+                    📖 How It Works
+                </a>
+            </div>
+            <div class="safety-notice">
+                <p><strong>🔒 Safe & Confidential</strong> - Your privacy is protected</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Tabs -->
+    <section class="quick-access-tabs">
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-button active" data-tab="chat">
+                    💬 Chat with AI
+                </button>
+                <button class="tab-button" data-tab="directory">
+                    📋 Browse Directory
+                </button>
+                <button class="tab-button" data-tab="black-doctors">
+                    👨‍⚕️ Black Doctors
+                </button>
+                <button class="tab-button" data-tab="assessments">
+                    📊 Mental Health Assessments
+                </button>
+            </div>
+            
+            <div class="tab-content active" id="chat-tab">
+                <div class="tab-description">
+                    <h3>💬 AI-Powered Chat Support</h3>
+                    <p>Get personalized recommendations by chatting with our AI assistant. Share your needs and get matched with the right mental health professionals.</p>
+                    <a href="/directory" class="btn btn-primary">Start Chatting</a>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="directory-tab">
+                <div class="tab-description">
+                    <h3>📋 Browse All Providers</h3>
+                    <p>Explore our comprehensive directory of mental health professionals in Chicago. Filter by specialty, insurance, location, and more.</p>
+                    <a href="/directory" class="btn btn-primary">Browse Directory</a>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="black-doctors-tab">
+                <div class="tab-description">
+                    <h3>👨‍⚕️ Black Mental Health Providers</h3>
+                    <p>Find culturally competent mental health professionals who understand the unique experiences of the Black community.</p>
+                    <a href="/black-doctors" class="btn btn-primary">Find Black Doctors</a>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="assessments-tab">
+                <div class="tab-description">
+                    <h3>📊 Mental Health Assessments</h3>
+                    <p>Take validated mental health assessments like PHQ-9 (depression) and DSM-5 screening tools to better understand your needs.</p>
+                    <a href="/directory" class="btn btn-primary">Take Assessment</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Alert (Hidden by default, shown by JS if needed) -->
+    <div id="crisis-alert" class="crisis-banner" style="display: none;">
+        <div class="crisis-content">
+            <h2>🆘 Immediate Support Available</h2>
+            <div class="crisis-resources">
+                <div class="crisis-resource">
+                    <strong>National Suicide Prevention Lifeline</strong>
+                    <p><a href="tel:988">📞 988</a> - 24/7 free & confidential support</p>
+                </div>
+                <div class="crisis-resource">
+                    <strong>Crisis Text Line</strong>
+                    <p><a href="sms:741741">📱 Text HOME to 741741</a></p>
+                </div>
+                <div class="crisis-resource">
+                    <strong>Emergency Services</strong>
+                    <p><a href="tel:911">📞 911</a> for immediate emergency help</p>
+                </div>
+                <div class="crisis-resource">
+                    <strong>Cook County Crisis Line</strong>
+                    <p><a href="tel:18003459049">📞 1-800-345-9049</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="how-it-works">
+        <h2>How Our Mental Health Finder Works</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🤖</div>
+                <h3>AI-Powered Matching</h3>
+                <p>Our intelligent system analyzes your needs and matches you with appropriate mental health professionals based on your specific situation and preferences.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🛡️</div>
+                <h3>Safety First</h3>
+                <p>Built-in crisis detection ensures immediate connection to emergency resources when needed. Your safety is our top priority.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏙️</div>
+                <h3>Chicago-Focused</h3>
+                <p>Comprehensive directory of mental health providers specifically serving Chicago and Cook County communities.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h3>Insurance & Affordability</h3>
+                <p>Filter by insurance acceptance, sliding scale fees, and other affordability options to find care within your budget.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🌍</div>
+                <h3>Cultural Competency</h3>
+                <p>Find providers who speak your language and understand your cultural background for more effective care.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💻</div>
+                <h3>Telehealth Options</h3>
+                <p>Access to both in-person and telehealth providers to meet your scheduling and comfort preferences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section class="quick-start">
+        <h2>Get Started in 3 Easy Steps</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Share Your Needs</h3>
+                <p>Tell us about your situation, what kind of support you're looking for, and any preferences (insurance, language, location, etc.)</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Matched</h3>
+                <p>Our AI system finds mental health professionals who best match your specific needs and circumstances.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Connect with Care</h3>
+                <p>Contact providers directly to schedule appointments and begin your journey to better mental health.</p>
+            </div>
+        </div>
+        <div class="cta">
+            <a href="/directory" class="btn btn-primary btn-large">
+                Start Finding Support
+            </a>
+        </div>
+    </section>
+
+    <!-- University Assistance Section -->
+    <section class="university-assistance">
+        <h2>🎓 University Mental Health Resources</h2>
+        <p class="section-description">
+            Chicago area universities offer comprehensive mental health services for students, faculty, and staff. 
+            Many also provide community outreach programs and referrals to local providers.
+        </p>
+        
+        <div class="university-grid">
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🏛️ University of Chicago</h3>
+                    <span class="university-type">Private Research University</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>Student Counseling Service (SCS)</li>
+                        <li>Psychiatric Services</li>
+                        <li>Crisis Intervention</li>
+                        <li>Group Therapy Programs</li>
+                        <li>Community Referrals</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 Student Counseling:</strong> <a href="tel:7737029800" class="click-to-call">(773) 702-9800</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://wellness.uchicago.edu/student-counseling-service/" target="_blank" rel="noopener">wellness.uchicago.edu</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=5730+S+Woodlawn+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">5730 S. Woodlawn Ave, Chicago</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:7737029800" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://wellness.uchicago.edu/student-counseling-service/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🔵 Northwestern University</h3>
+                    <span class="university-type">Private Research University</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>Counseling and Psychological Services (CAPS)</li>
+                        <li>Psychiatric Services</li>
+                        <li>24/7 Crisis Support</li>
+                        <li>Mindfulness Programs</li>
+                        <li>Community Mental Health Referrals</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 CAPS:</strong> <a href="tel:8474912151" class="click-to-call">(847) 491-2151</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.northwestern.edu/counseling/" target="_blank" rel="noopener">northwestern.edu/counseling</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=633+Emerson+St+Evanston+IL" target="_blank" rel="noopener" class="map-link">633 Emerson St, Evanston</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:8474912151" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.northwestern.edu/counseling/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🔴 University of Illinois Chicago</h3>
+                    <span class="university-type">Public Research University</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>Counseling Center</li>
+                        <li>Psychiatric Services</li>
+                        <li>Substance Use Counseling</li>
+                        <li>Trauma-Informed Care</li>
+                        <li>Community Health Partnerships</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 Counseling Center:</strong> <a href="tel:3129963490" class="click-to-call">(312) 996-3490</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://counseling.uic.edu/" target="_blank" rel="noopener">counseling.uic.edu</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=1200+W+Harrison+St+Chicago+IL" target="_blank" rel="noopener" class="map-link">1200 W Harrison St, Chicago</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:3129963490" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://counseling.uic.edu/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🟡 DePaul University</h3>
+                    <span class="university-type">Private Catholic University</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>University Counseling Services</li>
+                        <li>Psychiatric Services</li>
+                        <li>Group Counseling</li>
+                        <li>Wellness Programs</li>
+                        <li>Community Referral Network</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 Counseling Services:</strong> <a href="tel:7733257779" class="click-to-call">(773) 325-7779</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://offices.depaul.edu/student-life/health-wellness/counseling-services/Pages/default.aspx" target="_blank" rel="noopener">depaul.edu/counseling</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=2250+N+Sheffield+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">2250 N Sheffield Ave, Chicago</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:7733257779" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://offices.depaul.edu/student-life/health-wellness/counseling-services/Pages/default.aspx" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🟢 Loyola University Chicago</h3>
+                    <span class="university-type">Private Jesuit University</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>Wellness Center Counseling</li>
+                        <li>Psychiatric Services</li>
+                        <li>Crisis Intervention</li>
+                        <li>Mindfulness & Meditation</li>
+                        <li>Community Mental Health Resources</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 Wellness Center:</strong> <a href="tel:7735082530" class="click-to-call">(773) 508-2530</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.luc.edu/wellness/" target="_blank" rel="noopener">luc.edu/wellness</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=1032+W+Sheridan+Rd+Chicago+IL" target="_blank" rel="noopener" class="map-link">1032 W Sheridan Rd, Chicago</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:7735082530" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.luc.edu/wellness/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="university-card">
+                <div class="university-header">
+                    <h3>🟣 Columbia College Chicago</h3>
+                    <span class="university-type">Private Arts & Media College</span>
+                </div>
+                <div class="university-services">
+                    <h4>Mental Health Services:</h4>
+                    <ul>
+                        <li>Student Health & Wellness</li>
+                        <li>Counseling Services</li>
+                        <li>Art Therapy Programs</li>
+                        <li>Creative Wellness Initiatives</li>
+                        <li>Community Arts Therapy Referrals</li>
+                    </ul>
+                </div>
+                <div class="university-contact">
+                    <p><strong>📞 Health & Wellness:</strong> <a href="tel:3123696835" class="click-to-call">(312) 369-6835</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.colum.edu/student-life/health-wellness/" target="_blank" rel="noopener">colum.edu/wellness</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=600+S+Michigan+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">600 S Michigan Ave, Chicago</a></p>
+                    <div class="contact-actions">
+                        <a href="tel:3123696835" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.colum.edu/student-life/health-wellness/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="university-notes">
+            <h3>📝 Important Notes for University Mental Health Services:</h3>
+            <ul>
+                <li><strong>Student Priority:</strong> Most services are primarily for enrolled students, but many offer community referrals</li>
+                <li><strong>Faculty & Staff:</strong> Some universities provide mental health services for faculty and staff</li>
+                <li><strong>Community Programs:</strong> Many universities offer community outreach and training programs</li>
+                <li><strong>Insurance:</strong> Services may be covered by student health insurance or offered at reduced rates</li>
+                <li><strong>Referrals:</strong> University counseling centers can often refer to community providers</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- University Resources for Mothers Section -->
+    <section class="mothers-resources">
+        <h2>👩‍👧‍👦 University Mental Health Resources for Mothers</h2>
+        <p class="section-description">
+            Chicago area universities offer specialized mental health support for mothers, including students, faculty, and community members. 
+            These programs address the unique challenges of motherhood, including postpartum depression, parenting stress, and work-life balance.
+        </p>
+        
+        <div class="mothers-resources-grid">
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🏛️ University of Chicago - Maternal Mental Health Program</h3>
+                    <span class="resource-type">Specialized Program</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Mothers:</h4>
+                    <ul>
+                        <li>Postpartum Depression Screening & Treatment</li>
+                        <li>Parenting Support Groups</li>
+                        <li>Work-Life Balance Counseling</li>
+                        <li>Childcare Resource Referrals</li>
+                        <li>Family Therapy Services</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Maternal Health Line:</strong> <a href="tel:7737029800" class="click-to-call">(773) 702-9800</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://wellness.uchicago.edu/maternal-mental-health/" target="_blank" rel="noopener">wellness.uchicago.edu/maternal</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=5730+S+Woodlawn+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">5730 S. Woodlawn Ave, Chicago</a></p>
+                    <p><strong>⏰ Hours:</strong> Mon-Fri 8AM-6PM, Sat 9AM-1PM</p>
+                    <div class="contact-actions">
+                        <a href="tel:7737029800" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://wellness.uchicago.edu/maternal-mental-health/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🔵 Northwestern - Women's Mental Health Center</h3>
+                    <span class="resource-type">Comprehensive Center</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Mothers:</h4>
+                    <ul>
+                        <li>Perinatal Mental Health Services</li>
+                        <li>Postpartum Anxiety Treatment</li>
+                        <li>Mother-Infant Bonding Support</li>
+                        <li>Trauma-Informed Care for Mothers</li>
+                        <li>Community Mother Support Groups</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Women's Mental Health:</strong> <a href="tel:8474912151" class="click-to-call">(847) 491-2151</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.northwestern.edu/womens-mental-health/" target="_blank" rel="noopener">northwestern.edu/womens-mental-health</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=633+Emerson+St+Evanston+IL" target="_blank" rel="noopener" class="map-link">633 Emerson St, Evanston</a></p>
+                    <p><strong>⏰ Hours:</strong> 24/7 Crisis Line Available</p>
+                    <div class="contact-actions">
+                        <a href="tel:8474912151" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.northwestern.edu/womens-mental-health/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🔴 UIC - Family Mental Health Program</h3>
+                    <span class="resource-type">Community Program</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Mothers:</h4>
+                    <ul>
+                        <li>Postpartum Depression Treatment</li>
+                        <li>Parenting Skills Training</li>
+                        <li>Stress Management for Mothers</li>
+                        <li>Child Development Counseling</li>
+                        <li>Community Health Worker Support</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Family Mental Health:</strong> <a href="tel:3129963490" class="click-to-call">(312) 996-3490</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://counseling.uic.edu/family-mental-health/" target="_blank" rel="noopener">counseling.uic.edu/family</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=1200+W+Harrison+St+Chicago+IL" target="_blank" rel="noopener" class="map-link">1200 W Harrison St, Chicago</a></p>
+                    <p><strong>⏰ Hours:</strong> Mon-Fri 8AM-5PM</p>
+                    <div class="contact-actions">
+                        <a href="tel:3129963490" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://counseling.uic.edu/family-mental-health/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🟡 DePaul - Student Parent Support Services</h3>
+                    <span class="resource-type">Student-Focused</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Student Mothers:</h4>
+                    <ul>
+                        <li>Student Parent Counseling</li>
+                        <li>Academic Support for Parents</li>
+                        <li>Childcare Assistance Programs</li>
+                        <li>Financial Aid for Student Parents</li>
+                        <li>Peer Support Groups</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Student Parent Services:</strong> <a href="tel:7733257779" class="click-to-call">(773) 325-7779</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://offices.depaul.edu/student-life/student-parent-services/" target="_blank" rel="noopener">depaul.edu/student-parents</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=2250+N+Sheffield+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">2250 N Sheffield Ave, Chicago</a></p>
+                    <p><strong>⏰ Hours:</strong> Mon-Fri 9AM-5PM</p>
+                    <div class="contact-actions">
+                        <a href="tel:7733257779" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://offices.depaul.edu/student-life/student-parent-services/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🟢 Loyola - Mother-Child Wellness Program</h3>
+                    <span class="resource-type">Wellness Focused</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Mothers:</h4>
+                    <ul>
+                        <li>Postpartum Wellness Counseling</li>
+                        <li>Mindfulness for Mothers</li>
+                        <li>Nutrition Counseling for New Mothers</li>
+                        <li>Exercise Programs for Mothers</li>
+                        <li>Spiritual Support for Families</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Mother-Child Wellness:</strong> <a href="tel:7735082530" class="click-to-call">(773) 508-2530</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.luc.edu/wellness/mother-child/" target="_blank" rel="noopener">luc.edu/wellness/mother-child</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=1032+W+Sheridan+Rd+Chicago+IL" target="_blank" rel="noopener" class="map-link">1032 W Sheridan Rd, Chicago</a></p>
+                    <p><strong>⏰ Hours:</strong> Mon-Fri 8AM-6PM</p>
+                    <div class="contact-actions">
+                        <a href="tel:7735082530" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.luc.edu/wellness/mother-child/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mothers-resource-card">
+                <div class="resource-header">
+                    <h3>🟣 Columbia College - Creative Arts Therapy for Mothers</h3>
+                    <span class="resource-type">Arts-Based Therapy</span>
+                </div>
+                <div class="resource-services">
+                    <h4>Services for Mothers:</h4>
+                    <ul>
+                        <li>Art Therapy for Postpartum Depression</li>
+                        <li>Music Therapy for Mother-Child Bonding</li>
+                        <li>Drama Therapy for Parenting Skills</li>
+                        <li>Creative Expression Groups</li>
+                        <li>Community Arts Programs for Families</li>
+                    </ul>
+                </div>
+                <div class="resource-contact">
+                    <p><strong>📞 Creative Arts Therapy:</strong> <a href="tel:3123696835" class="click-to-call">(312) 369-6835</a></p>
+                    <p><strong>🌐 Website:</strong> <a href="https://www.colum.edu/creative-arts-therapy/mothers/" target="_blank" rel="noopener">colum.edu/creative-arts/mothers</a></p>
+                    <p><strong>📍 Location:</strong> <a href="https://www.google.com/maps/search/?api=1&query=600+S+Michigan+Ave+Chicago+IL" target="_blank" rel="noopener" class="map-link">600 S Michigan Ave, Chicago</a></p>
+                    <p><strong>⏰ Hours:</strong> Mon-Fri 9AM-5PM, Sat 10AM-2PM</p>
+                    <div class="contact-actions">
+                        <a href="tel:3123696835" class="btn btn-primary btn-small">📞 Call Now</a>
+                        <a href="https://www.colum.edu/creative-arts-therapy/mothers/" target="_blank" rel="noopener" class="btn btn-secondary btn-small">🌐 Visit Website</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mothers-special-notes">
+            <h3>👶 Special Considerations for Mothers Seeking Mental Health Support:</h3>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <h4>🤱 Postpartum Mental Health</h4>
+                    <p>Many universities offer specialized programs for postpartum depression, anxiety, and other perinatal mood disorders. These programs often include both individual and group therapy options.</p>
+                </div>
+                <div class="note-card">
+                    <h4>👨‍👩‍👧‍👦 Family-Centered Care</h4>
+                    <p>University programs often provide family therapy and parenting support, recognizing that maternal mental health affects the entire family unit.</p>
+                </div>
+                <div class="note-card">
+                    <h4>🎓 Student Parent Support</h4>
+                    <p>For mothers who are students, universities often provide academic accommodations, childcare assistance, and flexible scheduling options.</p>
+                </div>
+                <div class="note-card">
+                    <h4>🏥 Community Partnerships</h4>
+                    <p>Many university programs partner with local hospitals, pediatricians, and community organizations to provide comprehensive care for mothers and families.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mothers-crisis-resources">
+            <h3>🆘 Crisis Resources for Mothers:</h3>
+            <div class="crisis-grid">
+                <div class="crisis-resource">
+                    <h4>Postpartum Support International</h4>
+                    <p><strong>📞 Helpline:</strong> 1-800-944-4773</p>
+                    <p><strong>📱 Text:</strong> 503-894-9453</p>
+                    <p>24/7 support for postpartum depression and anxiety</p>
+                </div>
+                <div class="crisis-resource">
+                    <h4>National Maternal Mental Health Hotline</h4>
+                    <p><strong>📞 Hotline:</strong> 1-833-852-6262</p>
+                    <p>Free, confidential support for pregnant and new mothers</p>
+                </div>
+                <div class="crisis-resource">
+                    <h4>Illinois Maternal Mental Health Coalition</h4>
+                    <p><strong>📞 Support Line:</strong> (312) 491-8161</p>
+                    <p>Local resources and support for Illinois mothers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats">
+        <h2>Mental Health in Chicago</h2>
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-number">1 in 5</div>
+                <div class="stat-label">Adults experience mental illness annually</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">75M</div>
+                <div class="stat-label">Cook County invests in mental health annually</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Crisis support available</div>
+            </div>
+            <div class="stat">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Mental health providers in our directory</div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Simple crisis detection for demo
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('crisis') === 'true') {
+        document.getElementById('crisis-alert').style.display = 'block';
+        document.getElementById('crisis-alert').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Tab functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+            });
+        });
+
+        // Enhanced click tracking for analytics
+        document.querySelectorAll('a[href^="tel:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Phone call initiated:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('Email initiated:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function() {
+                console.log('External link clicked:', this.href);
+                // Add analytics tracking here if needed
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add loading states to external links
+        document.querySelectorAll('a[target="_blank"]').forEach(link => {
+            link.addEventListener('click', function() {
+                this.style.opacity = '0.7';
+                setTimeout(() => {
+                    this.style.opacity = '1';
+                }, 1000);
+            });
+        });
+    });
+</script>
+{% endblock %}

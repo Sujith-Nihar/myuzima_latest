@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block title %}Mental Health Assessment - PHQ-9 & DSM-5{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Assessment Header -->
+    <section class="assessment-header">
+        <h1>📋 Mental Health Assessment</h1>
+        <p class="assessment-description">
+            Take a confidential mental health screening to help us understand your needs and connect you with the most appropriate resources.
+        </p>
+        
+        <!-- Assessment Types -->
+        <div class="assessment-types">
+            <div class="assessment-type-card" data-type="PHQ9">
+                <div class="card-icon">😔</div>
+                <h3>PHQ-9 Depression Screening</h3>
+                <p>9 questions about depression symptoms over the past 2 weeks</p>
+                <button class="btn btn-primary start-assessment-btn" data-assessment="PHQ9">Start Assessment</button>
+            </div>
+            
+            <div class="assessment-type-card" data-type="GAD7">
+                <div class="card-icon">😰</div>
+                <h3>GAD-7 Anxiety Screening</h3>
+                <p>7 questions about anxiety symptoms over the past 2 weeks</p>
+                <button class="btn btn-primary start-assessment-btn" data-assessment="GAD7">Start Assessment</button>
+            </div>
+            
+            <div class="assessment-type-card" data-type="DSM5Level1">
+                <div class="card-icon">🧠</div>
+                <h3>DSM-5 Cross-Cutting Symptoms</h3>
+                <p>Comprehensive screening across multiple mental health domains</p>
+                <button class="btn btn-primary start-assessment-btn" data-assessment="DSM5Level1">Start Assessment</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Assessment Progress -->
+    <div id="assessment-progress" class="assessment-progress" style="display: none;">
+        <div class="progress-header">
+            <h2 id="assessment-title">Assessment in Progress</h2>
+            <button class="btn btn-secondary close-assessment-btn">Close</button>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-text">
+            <span id="progress-text">Question 1 of 9</span>
+        </div>
+    </div>
+
+    <!-- Assessment Container -->
+    <div id="assessment-container" class="assessment-container" style="display: none;">
+        <div class="assessment-question">
+            <h3 id="question-text">Question text will appear here</h3>
+            <div id="question-options" class="question-options">
+                <!-- Options will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <div class="assessment-navigation">
+            <button class="btn btn-secondary assessment-prev-btn" id="prev-btn" disabled>Previous</button>
+            <button class="btn btn-primary assessment-next-btn" id="next-btn" disabled>Next</button>
+            <button class="btn btn-success assessment-submit-btn" id="submit-btn" style="display: none;">Submit Assessment</button>
+        </div>
+    </div>
+
+    <!-- Assessment Results -->
+    <div id="assessment-results" class="assessment-results" style="display: none;">
+        <div class="results-header">
+            <h2>📊 Assessment Results</h2>
+            <div class="severity-indicator" id="severity-indicator">
+                <!-- Severity color coding will be applied here -->
+            </div>
+        </div>
+        
+        <div class="results-content">
+            <div class="score-section">
+                <h3>Your Score</h3>
+                <div class="score-display">
+                    <span class="score-number" id="score-number">0</span>
+                    <span class="score-max">/ <span id="score-max">27</span></span>
+                </div>
+                <div class="severity-level" id="severity-level">Minimal</div>
+            </div>
+            
+            <div class="interpretation-section">
+                <h3>What This Means</h3>
+                <p id="interpretation-text">Interpretation will appear here</p>
+            </div>
+            
+            <div class="recommendations-section">
+                <h3>Recommendations</h3>
+                <ul id="recommendations-list">
+                    <!-- Recommendations will be populated by JavaScript -->
+                </ul>
+            </div>
+            
+            <div class="specialties-section">
+                <h3>Suggested Specialties</h3>
+                <div class="specialty-tags" id="specialty-tags">
+                    <!-- Specialty tags will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="urgency-section">
+                <h3>Recommended Timeline</h3>
+                <div class="urgency-indicator" id="urgency-indicator">
+                    <!-- Urgency level will be displayed here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-actions">
+            <button class="btn btn-primary" id="find-providers-btn">Find Matching Providers</button>
+            <button class="btn btn-secondary" id="start-referral-btn">Start Referral Process</button>
+            <button class="btn btn-outline" id="retake-assessment-btn">Take Another Assessment</button>
+        </div>
+    </div>
+
+    <!-- Special Populations Intake -->
+    <div id="special-populations-intake" class="special-populations-intake" style="display: none;">
+        <h2>🎯 Additional Information</h2>
+        <p>Help us connect you with the most appropriate resources by sharing additional information about your situation.</p>
+        
+        <div class="intake-questions">
+            <div class="intake-question">
+                <label>
+                    <input type="checkbox" id="homeless-status" name="special_populations" value="homeless">
+                    <span class="checkmark"></span>
+                    I am currently experiencing homelessness or housing insecurity
+                </label>
+            </div>
+            
+            <div class="intake-question">
+                <label>
+                    <input type="checkbox" id="lgbtq-status" name="special_populations" value="lgbtq">
+                    <span class="checkmark"></span>
+                    I identify as LGBTQ+ and would prefer LGBTQ+ affirming care
+                </label>
+            </div>
+            
+            <div class="intake-question">
+                <label>
+                    <input type="checkbox" id="veteran-status" name="special_populations" value="veteran">
+                    <span class="checkmark"></span>
+                    I am a military veteran
+                </label>
+            </div>
+            
+            <div class="intake-question">
+                <label>
+                    <input type="checkbox" id="student-parent-status" name="special_populations" value="student_parent">
+                    <span class="checkmark"></span>
+                    I am a student who is also a parent
+                </label>
+            </div>
+            
+            <div class="intake-question">
+                <label>
+                    <input type="checkbox" id="university-affiliated" name="special_populations" value="university">
+                    <span class="checkmark"></span>
+                    I am affiliated with a university (student, staff, faculty)
+                </label>
+            </div>
+        </div>
+        
+        <div class="intake-actions">
+            <button class="btn btn-primary" id="continue-with-intake">Continue</button>
+            <button class="btn btn-secondary" id="skip-intake">Skip</button>
+        </div>
+    </div>
+
+    <!-- Crisis Resources -->
+    <section class="crisis-resources-assessment">
+        <h2>🆘 Immediate Support Available</h2>
+        <div class="crisis-grid">
+            <div class="crisis-card">
+                <h3>National Crisis Lines</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:988" class="crisis-btn">📞 988 - Suicide & Crisis Lifeline</a>
+                    <a href="sms:741741" class="crisis-btn">💬 Text HOME to 741741</a>
+                    <a href="tel:911" class="crisis-btn">🚨 Emergency: 911</a>
+                </div>
+            </div>
+            <div class="crisis-card">
+                <h3>Chicago-Specific Resources</h3>
+                <div class="crisis-contacts">
+                    <a href="tel:3127479884" class="crisis-btn">📞 Chicago Crisis Line</a>
+                    <a href="tel:7737285900" class="crisis-btn">🏥 Thresholds Crisis</a>
+                    <a href="tel:7733881600" class="crisis-btn">🏳️‍🌈 Howard Brown Crisis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/assessment.js"></script>
+<script src="/static/assessment-enhanced.js"></script>
+{% endblock %}
